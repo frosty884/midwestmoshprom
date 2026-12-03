@@ -14,13 +14,12 @@ t/index.html    stable NFC/QR target → ../?src=nfc#top  (never change this pat
 
 ## Backend
 
-The live parts (room status + number, waitlist, song requests, lineup, announcement) come from a Google Apps Script web app backed by a Google Sheet. Its code lives outside this repo, in the project folder: `apps-script/Code.gs`. Setup:
+The live parts (room status + number, waitlist, song requests, lineup, announcement) come from a Google Apps Script web app bound to the Google Sheet **"Midwest Mosh Prom · crew sheet"** (owner's Drive). Its code lives outside this repo, in the project folder: `apps-script/Code.gs`. It is deployed (v1, 2026-12-03) and `apiUrl` in `js/config.js` points at it.
 
-1. script.google.com → New project → paste `Code.gs` (and `appsscript.json` via Project Settings → show manifest) → Save.
-2. Run `setup` once and allow access. It creates the sheet "Midwest Mosh Prom · crew sheet" and a crew password.
-3. Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → copy the `/exec` URL.
-4. Put that URL in `js/config.js` as `apiUrl`, push.
-5. The crew password: open the sheet → menu 🖤 Mosh Prom → Show crew password. Share it with the hosts and DJs only.
+- **Crew password:** open the sheet → menu 🖤 Mosh Prom → Show crew password. Share it with the hosts and DJs only. "Make a new crew password" there locks out the old one.
+- **Edit in the sheet:** tabs Requests, Waitlist, Lineup, Settings, Log. Ticking Played/Removed or editing the lineup shows on the site within seconds.
+- **Update the code:** sheet → Extensions → Apps Script → paste the new `Code.gs` → Save → Deploy → Manage deployments → ✏️ → Version: New version → Deploy. The `/exec` URL stays the same.
+- **Fresh install (only if starting over):** new sheet → Extensions → Apps Script → paste `Code.gs` + `appsscript.json` (Project Settings → show manifest) → Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → authorize → run `setup` once → put the `/exec` URL in `js/config.js` as `apiUrl`.
 
 Without `apiUrl` the site still works: room = "telegram first", lineup from `config.js`, requests say "at the dj table", no waitlist form.
 

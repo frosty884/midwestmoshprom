@@ -726,7 +726,11 @@ function onRequestDone(r, data, late = false) {
   applyState(r.state);
   confetti(50);
   buzz();
-  if (late) return toast(`🎶 Your request for “${data.title}” went through!`, 4500);
+  if (late) {
+    // replace the "weak signal, saved on your phone" note left by the first try
+    setMsg($('#req-msg'), `Sent! 🎶 “${data.title}” made it through.`, 'ok');
+    return toast(`🎶 Your request for “${data.title}” went through!`, 4500);
+  }
   const pos = r.state.queue.findIndex((q) => q.id === r.id) + 1;
   setMsg($('#req-msg'), r.merged ? 'Someone already asked for that one, so we added your ♥ to it!' : pos ? `Sent! 🎶 You're #${pos} in the queue.` : 'Sent! 🎶', 'ok');
   // keyboard down, then flash the song where it landed in the queue
@@ -901,8 +905,8 @@ function onWaitlistDone(r, data, late = false) {
   renderMySpot();
   buzz();
   const msg = r.already ? 'you were already on the list.' : `you’re on the list. #${r.position} in line.`;
-  if (late) return toast(msg, 5000);
   setMsg($('#wl-msg'), msg, 'ok');
+  if (late) return toast(msg, 5000);
   afterSend($('#wl-ticket'));
 }
 function initWaitlist() {
