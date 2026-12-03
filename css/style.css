@@ -713,3 +713,9 @@ img.still { filter: grayscale(1) contrast(1.2) brightness(.92); border-radius: v
 .host-grid small { color: var(--muted); font-size: 13px; line-height: 1.25; }
 .tg-card .tg-art { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: none; }
 .tg-card .tg-art + svg { display: none; }
+
+/* blackletter title (12-03) */
+.lt.bl { transform: none; filter: drop-shadow(0 0 16px rgba(0, 0, 0, .75)); }
+.lt-mosh.bl { width: min(80vw, 420px); }
+.lt-prom.bl { width: min(74vw, 400px); }
+.logo-row { margin-top: 4px; }
