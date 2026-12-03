@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 110" role="img" aria-label="One red broken heart">
+  <defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b62"/><stop offset=".55" stop-color="#e0123f"/><stop offset="1" stop-color="#7d0620"/></linearGradient></defs>
+  <g stroke="#111" stroke-width="2.5" stroke-linejoin="round" fill="url(#r)">
+    <path transform="translate(-5 3) rotate(-7 50 50)" d="M50 16 C46 8 38 2 28 2 C14 2 2 12 2 28 C2 48 20 65 50 88 L55 66 L45 54 L54 42 L44 30 Z"/>
+    <path transform="translate(5 -2) rotate(6 50 50)" d="M50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 48 80 65 50 88 L55 66 L45 54 L54 42 L44 30 Z"/>
+  </g>
+  <path d="M20 14 C14 16 10 21 10 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7" transform="translate(-5 3) rotate(-7 50 50)"/>
+</svg>

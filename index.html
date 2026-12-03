@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Midwest Mosh Prom · MFF 2026 · Sat Dec 5</title>
+<meta name="description" content="Midwest Mosh Prom: an invite-only room party during Midwest FurFest 2026. Sat Dec 5, 8PM–1AM, Embassy Suites. Room number gets posted on this site. Friday karaoke and music jam, 18+ and dry.">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="robots" content="noindex,nofollow">
+<!-- Deployed on GitHub Pages at https://frosty884.github.io/midwestmoshprom/ (README.md). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Midwest Mosh Prom · MFF 2026">
+<meta property="og:description" content="Sat Dec 5 · 8PM–1AM · Embassy Suites · room # TBA, posted on the site · DJs frosty, Atry, NeonWulf420 · Friday karaoke + music jam (18+, dry)">
+<meta property="og:image" content="https://frosty884.github.io/midwestmoshprom/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://frosty884.github.io/midwestmoshprom/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="heart.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/waitlist.js" defer></script>
+</head>
+<body>
+
+<!-- background: Project Unknown footage (media/hero-loop.mp4, cut from ../media/1214.mp4), black & white -->
+<div class="sky" aria-hidden="true">
+  <video class="sky-video" id="sky-video" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.jpg">
+    <source src="media/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="sky-img"></div>
+</div>
+
+<!-- slim bar that keeps the "how to get in" on screen once you scroll -->
+<a class="roombar" id="roombar" href="#find" aria-label="Room number TBA. Embassy Suites. Show how to get in.">
+  <span class="roombar-pin">🖤</span>
+  <span><b>Room <span id="roombar-num">TBA</span></b> · Embassy Suites</span>
+  <span class="roombar-go">Get in</span>
+</a>
+
+<main>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <div class="tapped" id="tapped" hidden>tapped in via NFC · you found the card 🖤</div>
+  <h1 class="logo mosh" aria-label="Midwest Mosh Prom">
+    <span class="logo-top">Midwest</span>
+    <!-- hand-lettered title (tools/make_logo.py): same shapes on every phone, no font file -->
+    <span class="logo-word"><svg class="lt lt-mosh" viewBox="-4 -4 370 166" aria-hidden="true" focusable="false"><path class="lt-shadow" fill="#e41434" fill-rule="evenodd" d="M0,150 0,0 32,0 48,58 64,0 96,0 96,150 70,150 70,56 48,104 26,56 26,150ZM118,0 168,0 182,14 182,136 168,150 118,150 104,136 104,14ZM130,26 156,26 156,124 130,124ZM204,0 268,0 268,26 216,26 216,62 254,62 268,76 268,136 254,150 190,150 190,124 242,124 242,88 204,88 190,74 190,14ZM276,0 302,0 302,62 328,62 328,0 354,0 354,150 328,150 328,88 302,88 302,150 276,150Z"/><path class="lt-face" fill="#fff" fill-rule="evenodd" d="M0,150 0,0 32,0 48,58 64,0 96,0 96,150 70,150 70,56 48,104 26,56 26,150ZM118,0 168,0 182,14 182,136 168,150 118,150 104,136 104,14ZM130,26 156,26 156,124 130,124ZM204,0 268,0 268,26 216,26 216,62 254,62 268,76 268,136 254,150 190,150 190,124 242,124 242,88 204,88 190,74 190,14ZM276,0 302,0 302,62 328,62 328,0 354,0 354,150 328,150 328,88 302,88 302,150 276,150Z"/><clipPath id="clip-mosh"><path fill-rule="evenodd" clip-rule="evenodd" d="M0,150 0,0 32,0 48,58 64,0 96,0 96,150 70,150 70,56 48,104 26,56 26,150ZM118,0 168,0 182,14 182,136 168,150 118,150 104,136 104,14ZM130,26 156,26 156,124 130,124ZM204,0 268,0 268,26 216,26 216,62 254,62 268,76 268,136 254,150 190,150 190,124 242,124 242,88 204,88 190,74 190,14ZM276,0 302,0 302,62 328,62 328,0 354,0 354,150 328,150 328,88 302,88 302,150 276,150Z"/></clipPath><path class="lt-cut" clip-path="url(#clip-mosh)" d="M-4 54L366 45M-4 106.5L366 99"/></svg></span>
+    <span class="logo-row"><span class="logo-word"><svg class="lt lt-prom" viewBox="-4 -4 370 166" aria-hidden="true" focusable="false"><path class="lt-shadow" fill="#e41434" fill-rule="evenodd" d="M0,0 62,0 76,14 76,70 62,84 26,84 26,150 0,150ZM26,26 50,26 50,58 26,58ZM84,0 150,0 164,14 164,70 152,84 164,150 134,150 114,84 110,84 110,150 84,150ZM110,26 138,26 138,58 110,58ZM186,0 236,0 250,14 250,136 236,150 186,150 172,136 172,14ZM198,26 224,26 224,124 198,124ZM258,150 258,0 290,0 306,58 322,0 354,0 354,150 328,150 328,56 306,104 284,56 284,150Z"/><path class="lt-face" fill="#000" stroke="#fff" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd" d="M0,0 62,0 76,14 76,70 62,84 26,84 26,150 0,150ZM26,26 50,26 50,58 26,58ZM84,0 150,0 164,14 164,70 152,84 164,150 134,150 114,84 110,84 110,150 84,150ZM110,26 138,26 138,58 110,58ZM186,0 236,0 250,14 250,136 236,150 186,150 172,136 172,14ZM198,26 224,26 224,124 198,124ZM258,150 258,0 290,0 306,58 322,0 354,0 354,150 328,150 328,56 306,104 284,56 284,150Z"/><clipPath id="clip-prom"><path fill-rule="evenodd" clip-rule="evenodd" d="M0,0 62,0 76,14 76,70 62,84 26,84 26,150 0,150ZM26,26 50,26 50,58 26,58ZM84,0 150,0 164,14 164,70 152,84 164,150 134,150 114,84 110,84 110,150 84,150ZM110,26 138,26 138,58 110,58ZM186,0 236,0 250,14 250,136 236,150 186,150 172,136 172,14ZM198,26 224,26 224,124 198,124ZM258,150 258,0 290,0 306,58 322,0 354,0 354,150 328,150 328,56 306,104 284,56 284,150Z"/></clipPath><path class="lt-cut" clip-path="url(#clip-prom)" d="M-4 54L366 45M-4 106.5L366 99"/></svg></span><img class="logo-heart" src="heart.svg" alt="" width="120" height="110"></span>
+  </h1>
+
+  <p class="status" id="status" data-state="soon"><span class="dot"></span><span id="status-text">Sat Dec 5 · 8PM–1AM</span><span id="status-dj"></span></p>
+
+  <div class="room-card">
+    <p class="room-kicker">the party is in</p>
+    <p class="room"><span class="room-word">ROOM</span><span class="room-num tba-num" id="room-num">TBA</span></p>
+    <p class="room-where"><b>Embassy Suites</b> · Rosemont<small id="room-note">number goes up here before doors</small></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#find">🧭 How to get in</a>
+      <a class="btn btn-tg" href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">
+        <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>
+        Party chat</a>
+    </div>
+  </div>
+
+  <p class="when"><b>Saturday</b> <span>Dec 5</span> <b class="hours">8PM–1AM</b></p>
+  <p class="age"><span class="pill">21+ w/ ID · bar</span> <span class="pill pill-yellow">Fri jam: 18+ · dry</span></p>
+
+  <nav class="quick" aria-label="Jump to">
+    <a href="#waitlist"><span aria-hidden="true">🖤</span>Waitlist</a>
+    <a href="#donate"><span aria-hidden="true">👑</span>Bar &amp; prom court</a>
+    <a href="#friday"><span aria-hidden="true">🎤</span>Friday jam</a>
+    <a href="#merch"><span aria-hidden="true">👕</span>Tees</a>
+  </nav>
+
+  <button class="peek" id="peek" type="button" aria-label="Show the party loop full screen">
+    <span class="peek-thumb"><img src="media/hero-poster.jpg" alt="" loading="lazy" width="540" height="960"></span>
+    <span class="peek-text"><b>Show the party loop</b><small>full screen, for showing friends</small></span>
+    <span class="peek-icon" aria-hidden="true">⤢</span>
+  </button>
+</section>
+
+<div class="notice" id="notice" role="status" hidden></div>
+
+<!-- ============================================================ FIND US -->
+<section class="section" id="find">
+  <p class="kicker">find the party</p>
+  <h2>Embassy Suites, <span class="hl">room TBA</span></h2>
+  <p class="lede">one hotel room. the number gets posted right here before doors.</p>
+  <ol class="steps reveal">
+    <li><span class="step-n">1</span><div><b>Embassy Suites, Rosemont. Sat Dec 5.</b> Doors 8PM, done 1AM.</div></li>
+    <li><span class="step-n">2</span><div><b>Check this page for the room number.</b> It goes up before doors. Questions? DM frosty.</div></li>
+    <li><span class="step-n">3</span><div><b>Bring your badge and ID.</b> Bar is 21+, IDs checked at the door. Come up quiet, don’t hang in the hallway.</div></li>
+  </ol>
+  <div class="btn-row two reveal">
+    <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Suites+Rosemont+IL" target="_blank" rel="noopener">🗺️ Google Maps</a>
+    <button class="btn btn-glass" type="button" id="copy-details" data-copy="Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · Embassy Suites, Rosemont IL · room # TBA, posted on the site">📋 Copy the details</button>
+  </div>
+  <p class="fine">full? <a href="#waitlist">join the waitlist</a> and hang out away from the hallway. lost? ask in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">party chat</a>.</p>
+</section>
+
+<section class="section" id="waitlist">
+  <h2>Join the waitlist</h2>
+  <p class="lede">Leave a DM handle. A host will message you if there’s room.</p>
+  <form class="waitlist-card" id="waitlist-form" hidden>
+    <label>Display name <input name="name" required maxlength="60" autocomplete="nickname"></label>
+    <label>Where to DM you
+      <select name="platform" required>
+        <option value="telegram">Telegram</option>
+        <option value="twitter">Twitter</option>
+        <option value="instagram">Instagram</option>
+      </select>
+    </label>
+    <label>Username <input name="handle" required maxlength="41" placeholder="@username" autocapitalize="none" spellcheck="false"></label>
+    <button class="btn btn-primary" type="submit">Join waitlist</button>
+  </form>
+  <p class="fine" id="waitlist-status" role="status"></p>
+  <p class="fine" id="waitlist-fallback">Online waitlist unavailable? Ask in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">party chat</a>.</p>
+</section>
+
+<!-- ============================================================ FRIDAY -->
+<section class="section" id="friday">
+  <p class="kicker">friday warm-up</p>
+  <h2>Karaoke &amp; <span class="hl">Music Jam</span></h2>
+  <ul class="offer offer-2 reveal">
+      <li><span>🎤</span>Karaoke</li>
+      <li><span>🎸</span>Music jam</li>
+      <li class="free"><span>🚱</span>Fully dry</li>
+      <li><span>🪪</span>18+</li>
+      <li><span>🕖</span>Early hours</li>
+      <li><span>🖤</span>Meet the crew</li>
+  </ul>
+  <p class="lede">fri dec 4, early, before the late-night parties. scream your emo anthem, grab an instrument, meet everyone before saturday. <b>18+, fully dry.</b></p>
+  <p class="fine">Time and room: <span class="tba">TBA</span>. Posted here.</p>
+</section>
+
+<!-- ============================================================ THE PARTY -->
+<section class="section" id="party">
+  <p class="kicker">the party · saturday</p>
+  <h2>Mosh, sob, slow dance</h2>
+  <ul class="offer offer-2 reveal">
+      <li><span>🍸</span><a href="#donate">Bar (21+)</a></li>
+      <li><span>🎧</span>3 live DJs</li>
+      <li><span>👑</span><a href="#donate">Prom court</a></li>
+      <li><span>📸</span>Yearbook photos</li>
+      <li><span>📿</span>Kandi</li>
+      <li class="raffle-line"><span>👕</span><a href="#merch">Tees for sale</a></li>
+  </ul>
+  <p class="fine">dress: emo prom. anything fancy, suits optional. black, white, one red thing.</p>
+
+  <div class="lineup reveal">
+    <h3>DJ lineup</h3>
+    <figure class="vr-shot">
+      <img src="media/vr-crowd.jpg" alt="A crowd of VRChat avatars posing together under red lights at a Project Unknown rave" width="720" height="800" loading="lazy">
+      <figcaption>music by frosty of <b>Project Unknown</b>, the VR + radio rave crew</figcaption>
+    </figure>
+    <p class="now" id="now-spinning" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Now spinning: <b id="now-dj"></b></p>
+    <ul class="djs">
+      <li data-dj="Frosty"><a href="https://x.com/frostyxlr8" target="_blank" rel="noopener"><span class="dj-name">Frosty</span><span class="dj-sub">host · Twitter @frostyxlr8</span></a></li>
+      <li data-dj="Atry"><span class="dj-name">Atry</span><span class="dj-sub">@Atryxun</span></li>
+      <li data-dj="NeonWulf420"><span class="dj-name">NeonWulf420</span><span class="dj-sub">DJ</span></li>
+      <li data-dj="BurnoutRoadKill"><span class="dj-name">Kandi</span><span class="dj-sub">by @BurnoutRoadKill</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ HOSTS -->
+<section class="section" id="hosts">
+  <p class="kicker">your hosts</p>
+  <h2>Prom committee</h2>
+  <figure class="hosts-collage reveal">
+    <img src="media/hosts/hosts-collage.jpg" alt="Dipper, Frosty and Leanie in matching emo hair over a black and white collage" width="1080" height="634" loading="lazy">
+  </figure>
+  <ul class="host-grid reveal">
+    <li><img src="media/hosts/dipper.jpg" alt="Dipper, a yellow furry, in emo hair" width="480" height="480" loading="lazy"><b>Dipper</b><small>the yellow one</small></li>
+    <li><img src="media/hosts/frosty.jpg" alt="Frosty, a white cat fursuiter, in emo hair" width="480" height="480" loading="lazy"><b>Frosty</b><small>the white cat · DJ</small></li>
+    <li><img src="media/hosts/leanie.jpg" alt="Leanie, a purple dragon, in emo hair" width="480" height="480" loading="lazy"><b>Leanie</b><small>the purple dragon</small></li>
+  </ul>
+  <p class="fine">questions? ask any of us in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">party chat</a>.</p>
+</section>
+
+<!-- ============================================================ BAR DONATIONS + PROM COURT -->
+<section class="section" id="donate">
+  <p class="kicker">bar donations</p>
+  <h2>Crown the prom court 👑</h2>
+  <div class="donate-card reveal">
+    <blockquote>
+      <p>the bar runs on donations. a few bucks keeps the cups full.</p>
+      <p>top <b>two donors</b> get crowned <b>prom king and queen</b>. tiara, sash, <b>heavy pours</b>, and they <b>cut the bar line</b> all night.</p>
+      <footer>— frosty, your host</footer>
+    </blockquote>
+    <p class="donate-why">Put your name or @ in the Cash App note so it counts. Optional, never buys entry. Bar is 21+, ID checked.</p>
+    <div class="pay one">
+      <a class="pay-btn cashapp" href="https://cash.app/$frosty884" target="_blank" rel="noopener"><b>Cash App</b><small>$frosty884</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SONG REQUESTS -->
+<section class="section" id="requests">
+  <p class="kicker">song requests</p>
+  <h2>Ask the DJ for a track</h2>
+  <p class="disclaimer reveal"><b>heads up:</b> the DJ decides. they might mix it in their own way, later, or not at all. thanks for being cool 🖤</p>
+
+  <div class="card reveal">
+    <form class="req-form" id="req-form" autocomplete="off" novalidate>
+      <label>Song title<input name="title" maxlength="100" required placeholder="e.g. Helena" enterkeyhint="next" autocapitalize="words"></label>
+      <label>Artist<input name="artist" maxlength="100" required placeholder="e.g. My Chemical Romance" enterkeyhint="next" autocapitalize="words"></label>
+      <label>Your name or @<input name="by" maxlength="40" required placeholder="so the DJ knows who asked" enterkeyhint="send"></label>
+      <button class="btn btn-primary" type="submit">🎶 Send request</button>
+      <p class="form-msg" id="req-msg" role="status" aria-live="polite"></p>
+      <p class="pending" id="req-pending" role="status" hidden></p>
+    </form>
+    <div class="offline" id="req-offline" hidden>requests happen at the party: write your track on a broken-heart card at the DJ table, or <a href="https://t.me/frosty884" target="_blank" rel="noopener">DM frosty</a> your anthem.</div>
+  </div>
+
+  <div class="queue-card card reveal">
+    <div class="queue-head">
+      <h3>Up next <span class="count" id="queue-count"></span></h3>
+      <span class="live" id="live"><i></i>live</span>
+    </div>
+    <p class="paused" id="req-paused" hidden>⏸️ The DJ has paused requests for now.</p>
+    <p class="trouble" id="req-trouble" hidden>📶 Having trouble reaching the request box. Retrying…</p>
+    <ol class="queue" id="queue" aria-live="polite"></ol>
+    <p class="empty" id="queue-empty">No requests yet. Be the first!</p>
+    <details class="played-wrap" id="played-wrap" hidden>
+      <summary>Recently played</summary>
+      <ol class="played" id="played"></ol>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ MERCH -->
+<section class="section" id="merch">
+  <p class="kicker">merch</p>
+  <h2>Mosh Prom tees 👕</h2>
+  <div class="merch-card reveal">
+    <img class="tees" src="assets/merch-tees.webp" alt="Three black tees: Hotel Noise Complaint Speedrun Any% No Deposit Glitch, the Frosty DJ cat, and MEOW" width="1400" height="718" loading="lazy">
+    <p>tees for sale at the party. want one held in your size? message frosty. Price: <span class="tba">TBA</span></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://ig.me/m/frostyxlr8" target="_blank" rel="noopener">💬 Message Frosty</a>
+      <a class="btn btn-tg" href="https://t.me/frosty884" target="_blank" rel="noopener"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>@frosty884</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMMUNITY -->
+<section class="section" id="community">
+  <p class="kicker">hang out with us</p>
+  <h2>Chats, streams &amp; raves</h2>
+  <a class="tg-card reveal" href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">
+    <img class="tg-art" src="media/hosts/party-chat.jpg" alt="" width="360" height="360" loading="lazy">
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>
+    <span><b>Midwest Mosh Prom chat</b><small>room number, waitlist pings, pics · t.me/midwestmoshprom</small></span>
+    <span class="arrow">→</span>
+  </a>
+  <div class="yt reveal">
+    <a class="yt-facade" id="yt" href="https://www.youtube.com/watch?v=1Epjf6QPPVg" target="_blank" rel="noopener" data-id="1Epjf6QPPVg" aria-label="Play Project Unknown video">
+      <img src="media/frosty-presents.jpg" alt="" loading="lazy" width="720" height="1280">
+      <span class="yt-play" aria-hidden="true"></span>
+      <span class="yt-title">Watch Project Unknown</span>
+    </a>
+  </div>
+  <div class="video-actions">
+    <button class="btn btn-glass" id="yt-toggle" type="button" hidden>Play video</button>
+    <button class="btn btn-glass" id="yt-close" type="button" hidden>Stop &amp; close video</button>
+    <a href="https://www.youtube.com/watch?v=1Epjf6QPPVg" target="_blank" rel="noopener">Watch on YouTube</a>
+  </div>
+  <div class="vr-duo reveal">
+    <figure class="vr-shot"><img src="media/vr-club.jpg" alt="VRChat avatars hanging out at the decks in a green-lit Project Unknown club world" width="720" height="706" loading="lazy"></figure>
+    <figure class="vr-shot"><img src="media/vr-avatar.jpg" alt="A glittery cat avatar dancing at a Project Unknown VRChat rave" width="720" height="1040" loading="lazy"></figure>
+    <p class="vr-cap">Project Unknown: frosty’s VRChat + radio raves. same crew, real room.</p>
+  </div>
+  <div class="link-grid reveal" id="links">
+    <a class="link-tile" href="https://x.com/frostyxlr8" target="_blank" rel="noopener"><b>Frosty on Twitter</b><small>@frostyxlr8</small></a>
+    <a class="link-tile" href="https://t.me/frosty884" target="_blank" rel="noopener"><b>DM frosty</b><small>Telegram @frosty884 · tees, questions</small></a>
+    <a class="link-tile" href="https://discord.gg/FEgetx42c9" target="_blank" rel="noopener"><b>Project Unknown Discord</b><small>the VR / radio rave crew</small></a>
+    <a class="link-tile" href="https://www.youtube.com/@frostysnowballz" target="_blank" rel="noopener"><b>Frosty on YouTube</b><small>@frostysnowballz</small></a>
+    <a class="link-tile" href="https://linktr.ee/puvr" target="_blank" rel="noopener"><b>Project Unknown links</b><small>linktr.ee/puvr</small></a>
+    <a class="link-tile" href="https://www.instagram.com/frostyxlr8" target="_blank" rel="noopener"><b>Frosty on Instagram</b><small>@frostyxlr8</small></a>
+    <a class="link-tile" href="https://www.instagram.com/greenlinechicago" target="_blank" rel="noopener"><b>Greenline</b><small>Chicago furry raves</small></a>
+  </div>
+</section>
+
+<!-- ============================================================ PAST FLYERS -->
+<section class="section" id="flyers">
+  <p class="kicker">from the archive</p>
+  <h2>Past parties</h2>
+  <div class="archive-controls" aria-label="Browse past party flyers">
+    <button class="btn btn-glass" id="archive-prev" type="button" aria-controls="flyer-strip" disabled>← Previous</button>
+    <button class="btn btn-glass" id="archive-next" type="button" aria-controls="flyer-strip" disabled>Next →</button>
+  </div>
+  <div class="flyer-strip reveal" id="flyer-strip" tabindex="0" aria-label="Past party flyers, scroll sideways">
+    <button class="flyer" data-i="0"><img src="assets/flyers/magia.jpg" alt="Magia afterparty banner" loading="lazy" width="1050" height="600"><span><b>Magia</b>Anime Magic Con · Aug 22</span></button>
+    <button class="flyer" data-i="1"><img src="assets/flyers/pu-s2e9.jpg" alt="Project Unknown S2E9 flyer" loading="lazy" width="720" height="900"><span><b>Project Unknown S2E9</b>Mar 15</span></button>
+    <button class="flyer" data-i="2"><img src="assets/flyers/pu-s2e8.jpg" alt="Project Unknown S2E8 flyer" loading="lazy" width="720" height="900"><span><b>Project Unknown S2E8</b>Mar 1</span></button>
+    <button class="flyer" data-i="3"><img src="assets/flyers/synergy.jpg" alt="Greenline and Project Unknown Synergy flyer" loading="lazy" width="720" height="900"><span><b>Synergy</b>Greenline × Project Unknown · Feb 28</span></button>
+    <button class="flyer" data-i="4"><img src="assets/flyers/pu-s2e6.jpg" alt="Project Unknown S2E6 flyer" loading="lazy" width="600" height="750"><span><b>Project Unknown S2E6</b>Jan 25</span></button>
+    <button class="flyer" data-i="5"><img src="assets/flyers/pu-s2e2.jpg" alt="Project Unknown S2E2 flyer" loading="lazy" width="600" height="750"><span><b>Project Unknown S2E2</b>Dec 14, 2025</span></button>
+  </div>
+</section>
+
+<!-- ============================================================ SHARE -->
+<section class="section" id="share">
+  <p class="kicker">invite a friend</p>
+  <h2>Share the party loop</h2>
+  <p class="lede">send it to people you’d actually invite. DMs and close friends, no public posts.</p>
+  <div class="share-card reveal">
+    <div class="share-media">
+      <video id="share-video" muted loop playsinline preload="none" poster="media/hero-poster.jpg" width="540" height="960">
+        <source src="media/hero-loop.mp4" type="video/mp4">
+      </video>
+      <button class="fs-btn" type="button" data-open-viewer aria-label="Full screen">⤢ Full screen</button>
+    </div>
+    <div class="share-actions">
+      <button class="btn btn-primary" type="button" id="share-btn">📤 Share</button>
+      <a class="btn btn-glass" href="media/hero-loop.mp4" download="midwest-mosh-prom.mp4">⬇️ Loop video</a>
+      <p class="fine">telegram turns GIFs into blurry mini clips. send the video, it still loops.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p><b>Midwest Mosh Prom</b> · MFF 2026 room party hosted by frosty · Sat Dec 5 · Embassy Suites · room # posted here</p>
+  <p>invite-only. not an official Midwest FurFest event, so don’t post it publicly or tag the con.</p>
+  <p class="fine">Footage: Project Unknown · site by frosty, built on the Pawsessed site</p>
+  <p class="fine"><a href="hosts/index.html">Host waitlist</a></p>
+</footer>
+</main>
+
+<!-- full-screen promo viewer -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Party loop">
+  <video id="viewer-video" muted loop playsinline preload="none" poster="media/hero-poster.jpg">
+    <source src="media/hero-loop.mp4" type="video/mp4">
+  </video>
+  <button class="viewer-close" type="button" id="viewer-close" aria-label="Close">✕</button>
+</div>
+
+<!-- flyer lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Flyer">
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+  <button class="lb-prev" type="button" aria-label="Previous flyer">‹</button>
+  <button class="lb-next" type="button" aria-label="Next flyer">›</button>
+  <button class="lb-close" type="button" aria-label="Close">✕</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</body>
+</html>

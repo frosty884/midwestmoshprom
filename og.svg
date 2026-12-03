@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="bw"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept="-.12"/><feFuncG type="linear" slope="1.25" intercept="-.12"/><feFuncB type="linear" slope="1.25" intercept="-.12"/></feComponentTransfer></filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".92"/></linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".5" r=".6"><stop offset="0" stop-color="#e41434" stop-opacity=".35"/><stop offset="1" stop-color="#e41434" stop-opacity="0"/></radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b62"/><stop offset=".55" stop-color="#e0123f"/><stop offset="1" stop-color="#7d0620"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".35"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#000"/>
+  <image href="media/decks.jpg" x="0" y="-260" width="720" height="1280" filter="url(#bw)" opacity=".85" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#fade)"/>
+  <g font-family="Fredoka, 'Arial Black', sans-serif" text-anchor="end">
+    <text x="1140" y="150" font-size="34" font-weight="600" letter-spacing="18" fill="#fff">MIDWEST</text>
+  </g>
+  <!-- lettered title, same shapes as the site (tools/make_logo.py) -->
+  <g transform="translate(786 175) skewX(-7)" fill-rule="evenodd">
+    <path d="M0,150 0,0 32,0 48,58 64,0 96,0 96,150 70,150 70,56 48,104 26,56 26,150ZM118,0 168,0 182,14 182,136 168,150 118,150 104,136 104,14ZM130,26 156,26 156,124 130,124ZM204,0 268,0 268,26 216,26 216,62 254,62 268,76 268,136 254,150 190,150 190,124 242,124 242,88 204,88 190,74 190,14ZM276,0 302,0 302,62 328,62 328,0 354,0 354,150 328,150 328,88 302,88 302,150 276,150Z" fill="#e41434" transform="translate(7 6)"/>
+    <path d="M0,150 0,0 32,0 48,58 64,0 96,0 96,150 70,150 70,56 48,104 26,56 26,150ZM118,0 168,0 182,14 182,136 168,150 118,150 104,136 104,14ZM130,26 156,26 156,124 130,124ZM204,0 268,0 268,26 216,26 216,62 254,62 268,76 268,136 254,150 190,150 190,124 242,124 242,88 204,88 190,74 190,14ZM276,0 302,0 302,62 328,62 328,0 354,0 354,150 328,150 328,88 302,88 302,150 276,150Z" fill="#fff"/>
+  </g>
+  <g transform="translate(786 342) skewX(-7)" fill-rule="evenodd">
+    <path d="M0,0 62,0 76,14 76,70 62,84 26,84 26,150 0,150ZM26,26 50,26 50,58 26,58ZM84,0 150,0 164,14 164,70 152,84 164,150 134,150 114,84 110,84 110,150 84,150ZM110,26 138,26 138,58 110,58ZM186,0 236,0 250,14 250,136 236,150 186,150 172,136 172,14ZM198,26 224,26 224,124 198,124ZM258,150 258,0 290,0 306,58 322,0 354,0 354,150 328,150 328,56 306,104 284,56 284,150Z" fill="#e41434" transform="translate(7 6)"/>
+    <path d="M0,0 62,0 76,14 76,70 62,84 26,84 26,150 0,150ZM26,26 50,26 50,58 26,58ZM84,0 150,0 164,14 164,70 152,84 164,150 134,150 114,84 110,84 110,150 84,150ZM110,26 138,26 138,58 110,58ZM186,0 236,0 250,14 250,136 236,150 186,150 172,136 172,14ZM198,26 224,26 224,124 198,124ZM258,150 258,0 290,0 306,58 322,0 354,0 354,150 328,150 328,56 306,104 284,56 284,150Z" fill="#000" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Fredoka, 'Arial Black', sans-serif" text-anchor="end">
+    <text x="1140" y="530" font-size="30" font-weight="600" fill="#fff" letter-spacing="2">SAT DEC 5 · 8PM–1AM · EMBASSY SUITES</text>
+    <text x="1140" y="574" font-size="26" font-weight="500" fill="#ff3b55" letter-spacing="2">MFF 2026 · ROOM # TBA, POSTED ON THE SITE</text>
+  </g>
+  <g transform="translate(560 330) rotate(12) scale(1.1)" stroke="#111" stroke-width="2.5" stroke-linejoin="round" fill="url(#red)">
+    <path transform="translate(-5 3) rotate(-7 50 50)" d="M50 16 C46 8 38 2 28 2 C14 2 2 12 2 28 C2 48 20 65 50 88 L55 66 L45 54 L54 42 L44 30 Z"/>
+    <path transform="translate(5 -2) rotate(6 50 50)" d="M50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 48 80 65 50 88 L55 66 L45 54 L54 42 L44 30 Z"/>
+  </g>
+  <rect width="1200" height="630" fill="url(#scan)"/>
+</svg>

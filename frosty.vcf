@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:DJ frosty
+N:;frosty;;DJ;
+NICKNAME:frosty
+ORG:Project Unknown
+TITLE:DJ
+NOTE:Midwest Mosh Prom · MFF 2026. PLACEHOLDER fields: replace EMAIL/TEL/URLs before printing.
+EMAIL;TYPE=INTERNET:PLACEHOLDER_EMAIL@placeholder.invalid
+TEL;TYPE=CELL:PLACEHOLDER_PHONE
+URL:https://frosty884.github.io/midwestmoshprom/
+X-SOCIALPROFILE;TYPE=twitter:https://x.com/frostyxlr8
+X-SOCIALPROFILE;TYPE=bluesky:https://bsky.placeholder.invalid/
+X-SOCIALPROFILE;TYPE=telegram:https://telegram.placeholder.invalid/
+X-SOCIALPROFILE;TYPE=discord:https://discord.placeholder.invalid/
+END:VCARD
