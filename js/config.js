@@ -3,7 +3,7 @@
 // shows the lineup below, the room as "telegram first", requests as "at the dj table", and no waitlist form.
 // Once it is set, the crew page (/crew/) changes the room status, room #, lineup, requests and waitlist live.
 window.PAWSESSED = {
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwMrSFqUGYf3lZWDZkzqtv2fi1HFc2ruaElqdO2uhh0gPGT2uloIxCxFmTJaIj_gGC5/exec',
   pollMs: 15000,
   // Saturday main party, Chicago time (CST, UTC-6 in December): 8PM until 1AM
   nights: ['2026-12-05'],
