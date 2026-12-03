@@ -1,59 +1,31 @@
 # Midwest Mosh Prom · site
 
-The party pages are HTML, CSS and JavaScript with no build step. The waitlist uses a separate same-origin Python service with SQLite. The party is invite-only and the pages are marked `noindex`.
+Static pages (HTML, CSS, JavaScript, no build step) on GitHub Pages: https://frosty884.github.io/midwestmoshprom/ . The party is invite-only and every page is `noindex`.
 
 ```
-index.html      all copy lives between COPY START / COPY END
-js/config.js    party settings: nights, start time, hours, door status (auto|open|full|closed), RSVP and guest-chat links, status strings
-js/app.js       status pill, sticky room bar, copy buttons, dedication composer, flyer lightbox, Web Share
-css/style.css   styles only
-flyers/         invite-kit PNGs (copied from ../social/), for DMs and close friends only
-heart.svg       favicon + hero heart
-og.svg / og.png 1200x630 link preview
-frosty.vcf      contact card (placeholder fields)
+index.html      the party page
+crew/           crew login for hosts + DJs (one shared password, checked by the backend)
+js/config.js    party settings + apiUrl (the backend) + the fallback lineup and room status
+js/app.js       status, room + wax seal, lineup program, waitlist, song requests, flyers, share
+js/crew.js      room status/number, requests per DJ, waitlist, lineup editor, site settings
+css/style.css   styles only (the "prom v4" block at the end is the current look)
 t/index.html    stable NFC/QR target → ../?src=nfc#top  (never change this path)
 ```
 
-**Day-of door status:** set `status: 'full'` (or `'open'` or `'closed'`) in `js/config.js` and redeploy. To preview without editing, add `?status=full` or `?now=2026-12-05T21:00-06:00` to the URL.
+## Backend
 
-## Before deploy: replace the placeholder host
+The live parts (room status + number, waitlist, song requests, lineup, announcement) come from a Google Apps Script web app backed by a Google Sheet. Its code lives outside this repo, in the project folder: `apps-script/Code.gs`. Setup:
 
-`https://mffprom.pages.dev` is a placeholder in `index.html` (og:url, og:image) and in `frosty.vcf`. Once you know the real origin, run:
+1. script.google.com → New project → paste `Code.gs` (and `appsscript.json` via Project Settings → show manifest) → Save.
+2. Run `setup` once and allow access. It creates the sheet "Midwest Mosh Prom · crew sheet" and a crew password.
+3. Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → copy the `/exec` URL.
+4. Put that URL in `js/config.js` as `apiUrl`, push.
+5. The crew password: open the sheet → menu 🖤 Mosh Prom → Show crew password. Share it with the hosts and DJs only.
 
-```powershell
-(Get-Content index.html) -replace 'https://mffprom.pages.dev','https://YOUR-HOST' | Set-Content -Encoding utf8 index.html
-(Get-Content frosty.vcf) -replace 'https://mffprom.pages.dev','https://YOUR-HOST' | Set-Content -Encoding utf8 frosty.vcf
-```
+Without `apiUrl` the site still works: room = "telegram first", lineup from `config.js`, requests say "at the dj table", no waitlist form.
 
-Then regenerate the card QR: `python ..\card\build_card.py https://YOUR-HOST/t/`. On GitHub Pages project sites the host includes the repo path, e.g. `https://frosty884.github.io/mffprom (frosty’s GitHub, same as Pawsessed)`. Every internal link is relative, so subpaths work.
+Local testing: `python ../tools/run_dev_prom.py` (from `site/`) serves the site plus a local twin of the backend (`../serve_prom.py`) on port 8766. Open `http://127.0.0.1:8766/?api=http://127.0.0.1:8766/api` and `/crew/?api=…`. The test-only password is in `../../prom-private/dev-crew-password.txt`.
 
-## Local preview and host setup
+## Room flow on the night
 
-```powershell
-# Run from mff-emo-prom-site. Enter a generated host password from your password manager.
-$env:PROM_HOST_PASSWORD = Read-Host -MaskInput "Host password"
-python serve_waitlist.py --database "../prom-private/waitlist.sqlite3"
-# Remove the variable from this shell when the server stops.
-Remove-Item Env:PROM_HOST_PASSWORD
-```
-
-Open http://127.0.0.1:8765/ for the guest form, http://127.0.0.1:8765/hosts/ for staff, and http://127.0.0.1:8765/t/ to preview the NFC redirect. The password needs 16–256 characters. Host sessions expire after four hours and end on sign-out or service restart.
-
-For a guest-facing deployment, serve the Python app behind a TLS reverse proxy at the site root and pass `--origin https://YOUR-HOST`. Put `PROM_HOST_PASSWORD` in the service's secret store, rate-limit requests at the proxy, and keep SQLite outside the served folder on a persistent disk. Serve the pages and API at the same origin. The host manually DMs guests and updates their status. The guest form never displays the queue.
-
-## Static hosting without the online waitlist
-
-The following options serve the pages only. The guest page offers the Telegram fallback and the host page indicates the service is unavailable.
-
-**Cloudflare Pages (drag-and-drop, recommended: short `*.pages.dev` URL).** dash.cloudflare.com → Workers & Pages → Create → Pages → *Upload assets* → name the project (e.g. `mffprom` → `mffprom.pages.dev`) → drag the **contents of this `site\` folder** → Deploy. Redeploy by uploading a new version on the same project.
-
-**Netlify Drop.** app.netlify.com/drop → drag the `site\` folder. Claim the site to keep it, and rename it under Site configuration → Change site name (e.g. `mff-emo-prom.netlify.app`).
-
-**GitHub Pages.** Create a public repo (e.g. `mffprom`) → Add file → Upload files → drag the contents of `site\` → Commit. Then Settings → Pages → Source: *Deploy from a branch* → `main` / root → Save. The URL is `https://<user>.github.io/mffprom/` after about a minute. Add an empty `.nojekyll` file if anything goes missing.
-
-## After deploy: checks before you print or write tags
-
-1. `curl -I https://YOUR-HOST/` → 200. `curl -s https://YOUR-HOST/t/` contains `?src=nfc`.
-2. On a phone **on cellular**, open `https://YOUR-HOST/t/`. It should land on the page with the "TAPPED IN VIA NFC" banner.
-3. Paste the URL in a Discord DM to yourself and confirm the OG card shows.
-4. Only then print cards and write NFC tags (see `../nfc/nfc-plan.md`).
+Crew page → Room: **not out yet** → **telegram only** (post the number in the Telegram first) → **on the site** (the wax seal cracks, number shows) → **full · waitlist on** (number comes off the site, the waitlist form opens) → **over**.

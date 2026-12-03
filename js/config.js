@@ -1,6 +1,7 @@
 // Midwest Mosh Prom: party site settings (same shape as Pawsessed's config.js).
-// apiUrl: leave empty. Song requests then show the "at the party" note and nothing is sent anywhere.
-// Setting it would turn on the Pawsessed request queue via a NEW Apps Script + Sheet (frosty's call; never reuse Pawsessed's).
+// apiUrl: the Google Apps Script web app (/exec URL) from apps-script/Code.gs. Empty = no backend yet: the site
+// shows the lineup below, the room as "telegram first", requests as "at the dj table", and no waitlist form.
+// Once it is set, the crew page (/crew/) changes the room status, room #, lineup, requests and waitlist live.
 window.PAWSESSED = {
   apiUrl: '',
   pollMs: 15000,
@@ -10,9 +11,29 @@ window.PAWSESSED = {
   startTime: '20:00',
   startLabel: '8PM',
   hours: 5,
-  // room: put the room number here (e.g. '1234') when frosty releases it. Empty shows TBA everywhere.
-  room: '',
+  telegram: 'https://t.me/midwestmoshprom',
+  // used until the backend answers (and if it never does). The crew page edits the live copy.
+  room: { status: 'soon', number: '' },
+  friday: 'time + room tba',
+  lineup: [
+    {
+      name: 'frosty', handle: '@frostyxlr8', slot: 'set times soon',
+      genres: ['emo', 'pop-punk', 'post-hardcore', 'metalcore', 'nu-metal', 'scene', 'dariacore flips', 'breakcore', 'digital hardcore'],
+      artists: ['My Chemical Romance', 'Paramore', 'Fall Out Boy', 'Panic! at the Disco', 'Pierce the Veil', 'Sleeping with Sirens',
+        'Bring Me the Horizon', 'A Day to Remember', 'Underoath', 'The Used', 'Taking Back Sunday', 'Linkin Park', 'Evanescence',
+        'Avril Lavigne', 'blink-182', 'Mindless Self Indulgence', 'Crystal Castles', 'Machine Girl'],
+      links: [
+        { label: 'website', url: 'https://frosty884.github.io/frostys-website/' },
+        { label: 'x', url: 'https://x.com/frostyxlr8' },
+        { label: 'instagram', url: 'https://www.instagram.com/frostyxlr8' },
+        { label: 'soundcloud', url: 'https://soundcloud.com/frostycurator' },
+      ],
+      bio: 'host, white cat. dariacore brain, emo heart.',
+    },
+    { name: 'Atry', handle: '@Atryxun', slot: 'set times soon', genres: [], artists: [], links: [], bio: '' },
+    { name: 'NeonWulf420', handle: '', slot: 'set times soon', genres: [], artists: [], links: [], bio: '' },
+  ],
   name: 'Midwest Mosh Prom',
-  shareText: 'Midwest Mosh Prom · MFF 2026 · Sat Dec 5 · 8PM–1AM · Embassy Suites · room # on the site',
+  shareText: 'Midwest Mosh Prom · MFF 2026 · Sat Dec 5 · 8PM–1AM · Embassy Suites · room # drops in the telegram first',
   shareVideo: 'media/hero-loop.mp4',
 };

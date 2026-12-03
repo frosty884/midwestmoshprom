@@ -1,6 +1,6 @@
 // Midwest Mosh Prom party site. Based on frosty's Pawsessed app.js (itself an ezbio-derived, mobile-first build):
 // live status, room bar, promo viewer, flyers, share, YouTube facade, song requests (only if config.apiUrl is set).
-// Raffle, DJ portal and route map were removed for this party.
+// Raffle, in-page DJ portal and route map were removed; the crew manages everything from /crew/ (js/crew.js).
 (() => {
 'use strict';
 
@@ -172,7 +172,7 @@ function confetti(n = 90) {
 // ------------------------------------------------------------------ live status ("party's on" / countdown)
 const NIGHTS = (CFG.nights || []).map((d) => {
   const start = new Date(`${d}T${CFG.startTime || '20:00'}:00${CFG.utcOffset || '-05:00'}`).getTime();
-  return { start, end: start + (CFG.hours || 6) * 3600e3, raffle: d === CFG.raffleNight };
+  return { start, end: start + (CFG.hours || 6) * 3600e3 };
 });
 const localDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
 const weekday = (t) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'long' }).format(t);
@@ -222,19 +222,6 @@ function initReveal() {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach((i) => io.observe(i));
-}
-
-// room number: config.room fills the hero card, room bar and copy button (TBA until frosty posts it)
-function initRoom() {
-  const room = String((window.PAWSESSED || {}).room || '').trim();
-  if (!room) return;
-  const num = $('#room-num'), bar = $('#roombar-num'), note = $('#room-note'), copy = $('#copy-details');
-  if (num) { num.textContent = room; num.classList.remove('tba-num'); }
-  if (bar) bar.textContent = room;
-  if (note) note.textContent = 'see you there';
-  const hl = $('#find h2 .hl'); if (hl) hl.textContent = 'room ' + room;
-  if (copy) copy.dataset.copy = copy.dataset.copy.replace('room # TBA, posted on the site', 'room ' + room);
-  $('#roombar')?.setAttribute('aria-label', `Room ${room}. Embassy Suites. Show how to get in.`);
 }
 
 function initRoomBar() {
@@ -532,7 +519,7 @@ async function call(method, body, { timeout = 25000 } = {}) {
 }
 
 // ------------------------------------------------------------------ submissions that survive a bad connection
-// Requests, raffle entries and hearts carry an id (sid). If sending fails because of the connection or a busy
+// Requests, waitlist signups and hearts carry an id (sid). If sending fails because of the connection or a busy
 // server, they wait here, saved on the phone, and are re-sent with backoff. The server answers a repeated sid
 // without saving it twice, so nothing is lost and nothing is doubled.
 const OUTBOX = 'outbox';
@@ -587,12 +574,12 @@ async function flushOutbox() {
 
 function onSent(body, r, late) {
   if (body.action === 'request') onRequestDone(r, body, late);
-  else if (body.action === 'raffle') onRaffleDone(r, late);
+  else if (body.action === 'waitlist') onWaitlistDone(r, body, late);
   else if (r.state) applyState(r.state);
 }
 
 function onSendFailed(body, r) {
-  const what = body.action === 'request' ? `Your request for “${body.title}”` : body.action === 'raffle' ? 'Your raffle entry' : 'Your ♥';
+  const what = body.action === 'request' ? `Your request for “${body.title}”` : body.action === 'waitlist' ? 'Your waitlist signup' : 'Your ♥';
   if (body.action === 'vote') { hearts.delete(body.id); saveHearts(); renderQueue(); }
   toast(`${what} couldn't be sent: ${r.error || 'something went wrong'}`, 6000);
 }
@@ -600,28 +587,29 @@ function onSendFailed(body, r) {
 function renderPending() {
   const items = outboxItems();
   const reqs = items.filter((x) => x.body.action === 'request');
-  const raffle = items.find((x) => x.body.action === 'raffle');
-  const rp = $('#req-pending'), fp = $('#raffle-pending');
+  const wl = items.find((x) => x.body.action === 'waitlist');
+  const rp = $('#req-pending'), fp = $('#wl-pending');
   if (rp) {
     rp.hidden = !reqs.length;
     rp.textContent = reqs.length ? `⏳ ${reqs.length === 1 ? `“${reqs[0].body.title}” is` : `${reqs.length} requests are`} saved on your phone and will send by itself.` : '';
   }
   if (fp) {
-    fp.hidden = !raffle;
-    fp.textContent = raffle ? `⏳ Your entry for ${raffle.body.handle} is saved on your phone and will send by itself.` : '';
+    fp.hidden = !wl;
+    fp.textContent = wl ? `⏳ ${wl.body.handle} is saved on your phone and goes on the list by itself.` : '';
   }
 }
 
 let state = null;
 let pollTimer = null, failures = 0;
-const djPassword = () => session.get('djpw');
 
 function applyState(s) {
   if (!s || !s.ok) return;
   state = s;
   renderQueue();
   renderSettings();
-  renderRaffleState();
+  renderRoom(s.settings && s.settings.room);
+  renderLineup(s.lineup);
+  renderWaitlist(s.waitlist);
   celebratePlayed();
 }
 
@@ -644,12 +632,12 @@ async function refresh() {
   if (trouble) trouble.hidden = failures < 2;
 }
 
-// poll often while the queue or raffle is on screen (or for DJs), gently otherwise; spread out with jitter so a
+// poll often while the queue or waitlist is on screen, gently otherwise; spread out with jitter so a
 // room full of phones doesn't hit the sheet at the same moment
 let queueInView = false;
 function schedulePoll() {
   clearTimeout(pollTimer);
-  const base = djPassword() ? 8000 : queueInView ? (CFG.pollMs || 15000) : 45000;
+  const base = queueInView ? (CFG.pollMs || 15000) : 45000;
   const wait = base * Math.min(4, 1 + failures) * (0.85 + Math.random() * 0.3);
   pollTimer = setTimeout(async () => {
     if (document.visibilityState === 'visible') await refresh();
@@ -678,9 +666,7 @@ function queueItem(item) {
     el('span', { class: 'q-n' }),
     el('div', { class: 'q-main' }, el('div', { class: 'q-title' }), el('div', { class: 'q-artist' }), el('div', { class: 'q-by' })),
     el('div', { class: 'q-actions' },
-      el('button', { class: 'heart', type: 'button', 'aria-label': 'Heart this request', onclick: () => heart(item.id, li) }),
-      el('button', { class: 'dj-act played', type: 'button', 'aria-label': 'Mark played', title: 'Mark played', onclick: () => djAction('djPlayed', item.id, li), text: '✓' }),
-      el('button', { class: 'dj-act remove', type: 'button', 'aria-label': 'Remove from queue', title: 'Remove', onclick: () => djAction('djRemove', item.id, li), text: '✕' })),
+      el('button', { class: 'heart', type: 'button', 'aria-label': 'Heart this request', onclick: () => heart(item.id, li) })),
   );
   return li;
 }
@@ -688,7 +674,6 @@ function queueItem(item) {
 function renderQueue() {
   if (!state) return;
   const list = $('#queue');
-  const dj = !!djPassword();
   const seen = new Map($$('li', list).map((li) => [li.dataset.id, li]));
   const keep = new Set();
   state.queue.forEach((item, n) => {
@@ -700,11 +685,10 @@ function renderQueue() {
     $('.q-artist', li).textContent = item.artist;
     const isMine = mine.has(item.id);
     li.classList.toggle('mine', isMine);
-    $('.q-by', li).textContent = isMine ? 'your request ✨' : 'asked by ' + item.by;
+    $('.q-by', li).textContent = (item.dj ? 'for ' + item.dj + ' · ' : '') + (isMine ? 'your request' : 'asked by ' + item.by);
     const h = $('.heart', li);
     h.textContent = '♥ ' + item.votes;
     h.classList.toggle('mine', hearts.has(item.id));
-    $$('.dj-act', li).forEach((b) => { b.hidden = !dj; });
     list.append(li); // keeps queue order
   });
   for (const [id, li] of seen) {
@@ -715,9 +699,7 @@ function renderQueue() {
   $('#queue-count').textContent = state.queue.length ? `· ${state.queue.length}` : '';
   $('#queue-empty').hidden = state.queue.length > 0;
   const played = $('#played');
-  played.replaceChildren(...state.played.map((p) => el('li', {},
-    el('span', { text: `${p.title} · ${p.artist}` }),
-    dj ? el('button', { class: 'restore', type: 'button', text: 'undo', onclick: () => djAction('djRestore', p.id) }) : null)));
+  played.replaceChildren(...state.played.map((p) => el('li', {}, el('span', { text: `${p.title} · ${p.artist}` }))));
   $('#played-wrap').hidden = state.played.length === 0;
 }
 
@@ -768,7 +750,7 @@ function initRequests() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
-    const data = { title: form.elements.title.value.trim(), artist: form.elements.artist.value.trim(), by: by.value.trim() };
+    const data = { title: form.elements.title.value.trim(), artist: form.elements.artist.value.trim(), dj: form.elements.dj.value, by: by.value.trim() };
     if (!data.title || !data.artist || !data.by) {
       setMsg(msg, 'Fill in the title, artist and your name 🙏', 'err');
       (!data.title ? form.elements.title : !data.artist ? form.elements.artist : by).focus();
@@ -809,266 +791,147 @@ function renderSettings() {
   now.hidden = !s.nowSpinning;
   $('#status-dj').textContent = s.nowSpinning && $('#status').dataset.state === 'live' ? ` · 🎧 ${s.nowSpinning}` : '';
   $('#now-dj').textContent = s.nowSpinning || '';
-  $$('.djs li').forEach((li) => li.classList.toggle('on', !!s.nowSpinning && li.dataset.dj === s.nowSpinning));
+  markSpinning();
   const paused = !s.requestsOpen;
   $('#req-paused').hidden = !paused;
-  $$('#req-form input, #req-form button').forEach((i) => { i.disabled = paused; });
-  const raffleClosed = !s.raffleOpen;
-  $$('#raffle-form input, #raffle-form button').forEach((i) => { i.disabled = raffleClosed; });
-  if (raffleClosed) setMsg($('#raffle-msg'), 'Raffle entries are closed.', 'err');
-  else if ($('#raffle-msg').textContent === 'Raffle entries are closed.') setMsg($('#raffle-msg'), '');
+  $$('#req-form input, #req-form select, #req-form button').forEach((i) => { i.disabled = paused; });
+  if (s.friday) $('#friday-when').textContent = s.friday;
 }
 
-// ------------------------------------------------------------------ raffle
-const followed = new Set(store.get('follows', []));
-function renderFollows() {
-  $$('#follows a').forEach((a) => a.classList.toggle('done', followed.has(a.dataset.follow)));
-  const n = followed.size;
-  const p = $('#follow-progress');
-  p.textContent = n >= 5 ? 'All five followed ✓ you are good to enter!' : `${n} of 5 followed`;
-  p.classList.toggle('all', n >= 5);
+// ------------------------------------------------------------------ room: telegram first, then this site, then the waitlist
+const TG = CFG.telegram || 'https://t.me/midwestmoshprom';
+const ROOM_COPY = {
+  soon: { note: 'the room # drops in the telegram first.', bar: 'TBA', h2: 'room # in the telegram first', cta: ['join the telegram', TG] },
+  telegram: { note: 'the room # is in the telegram right now.', bar: 'in the chat', h2: 'room # is in the telegram', cta: ['get the room #', TG] },
+  open: { note: 'see you there. come up quiet.', bar: '', h2: '', cta: ['how to get in', '#find'] },
+  full: { note: 'room’s full. it’s not you, it’s the fire code.', bar: 'full · waitlist on', h2: 'room’s full', cta: ['join the waitlist', '#waitlist'] },
+  over: { note: 'that’s prom. thank you for moshing.', bar: 'that’s prom', h2: 'that’s prom', cta: ['party chat', TG] },
+};
+let roomKey = null;
+function renderRoom(room) {
+  room = room || CFG.room || {};
+  const status = ROOM_COPY[room.status] ? room.status : 'soon';
+  const number = status === 'open' ? String(room.number || '').trim() : '';
+  const key = status + '|' + number;
+  if (roomKey === key) return;
+  const first = roomKey === null;
+  roomKey = key;
+  const c = ROOM_COPY[status];
+  const card = $('.room-card');
+  card.dataset.status = status;
+  $('#room-num').textContent = number;
+  card.classList.toggle('revealed', !!number);
+  if (number && !first) { confetti(80); buzz(30); }
+  $('#room-note').textContent = c.note;
+  $('#roombar-num').textContent = number || c.bar;
+  const hl = $('#find h2 .hl');
+  if (hl) hl.textContent = number ? 'room ' + number : c.h2;
+  const cta = $('#room-cta');
+  cta.textContent = c.cta[0];
+  cta.href = c.cta[1];
+  if (c.cta[1].startsWith('http')) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); }
+  const copy = $('#copy-details');
+  if (copy) copy.dataset.copy = `Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · Embassy Suites, Rosemont IL · ${number ? 'room ' + number : 'room # in the telegram: ' + TG}`;
+  $('#roombar').setAttribute('aria-label', `${number ? 'Room ' + number : 'Room: ' + (c.bar || 'TBA')}. Embassy Suites. Show how to get in.`);
 }
 
-function renderTicket() {
-  const t = store.get('ticket');
-  const box = $('#ticket');
-  if (!t) { box.hidden = true; return; }
-  box.hidden = false;
-  box.replaceChildren(
-    el('span', { text: "🎟️ You're in the raffle!" }),
-    el('b', { text: '#' + t.ticket }),
-    el('span', { text: `${t.handle} on ${t.platform === 'telegram' ? 'Telegram' : 'Instagram'}` }),
-    el('button', { class: 'btn', type: 'button', text: '📤 Invite friends', onclick: () => sharePage({ video: false, text: "I'm at Vortex's AquatiFur party! Room 7416 · Golf Villa D, 4th floor · free drinks + a T-shirt raffle" }) }),
-  );
-}
-
-function renderRaffleState() {
-  const r = state.raffle || {};
-  $('#raffle-count').textContent = r.entries ? `🎟️ ${r.entries} ${r.entries === 1 ? 'entry' : 'entries'} so far · winner drawn Saturday night` : 'Be the first to enter!';
-  const w = $('#winner');
-  if (r.winner && r.winner.handle) {
-    w.hidden = false;
-    w.textContent = `🎉 Raffle winner: ${r.winner.handle} (${r.winner.platform}). Find Vortex to grab your tee!`;
-    const key = r.winner.platform + r.winner.handle;
-    if (store.get('winnerSeen') !== key) { store.set('winnerSeen', key); confetti(120); }
-  } else {
-    w.hidden = true;
-  }
-}
-
-const IG_HANDLE = /^@?[a-z0-9._]{1,30}$/i;
-const TG_HANDLE = /^@?[a-z0-9_]{5,32}$/i;
-
-function onRaffleDone(r, late = false) {
-  store.set('ticket', { ticket: r.ticket, handle: r.handle, platform: r.platform });
-  renderTicket();
-  applyState(r.state);
-  if (!r.already) { confetti(110); buzz(); }
-  if (late) return toast(`🎟️ Your raffle entry went through! Ticket #${r.ticket}`, 5000);
-  const missing = 5 - followed.size;
-  setMsg($('#raffle-msg'), r.already ? `You were already in with ticket #${r.ticket} ✓`
-    : r.check ? `You're in with ticket #${r.ticket}! That @ looked a little unusual, so double-check it's right.`
-    : missing > 0 ? `You're in! Follow the other ${missing} above so your entry counts.` : "You're in! Good luck 🍀", 'ok');
-  afterSend($('#ticket'));
-}
-
-function initRaffle() {
-  $$('#follows a').forEach((a) => a.addEventListener('click', () => {
-    followed.add(a.dataset.follow);
-    store.set('follows', [...followed]);
-    setTimeout(renderFollows, 400);
+// ------------------------------------------------------------------ the program: lineup, setlist, socials
+let lineupKey = '';
+function renderLineup(lineup) {
+  lineup = Array.isArray(lineup) && lineup.length ? lineup : (CFG.lineup || []);
+  const key = JSON.stringify(lineup);
+  if (key === lineupKey) return;
+  lineupKey = key;
+  $('#program').replaceChildren(...lineup.map((d) => el('li', { 'data-dj': d.name },
+    el('span', { class: 'p-name', text: d.name }), el('span', { class: 'p-slot', text: d.slot || 'set time soon' }))));
+  const genres = [...new Set(lineup.flatMap((d) => d.genres || []).map((g) => g.toLowerCase()))];
+  const artists = [...new Set(lineup.flatMap((d) => d.artists || []))];
+  $('#genres').replaceChildren(...genres.map((g) => el('span', { text: g })));
+  $('#artists').replaceChildren(...artists.map((a) => el('li', { text: a })));
+  $('#setlist').hidden = !genres.length && !artists.length;
+  $('#dj-cards').replaceChildren(...lineup.map((d) => {
+    const empty = !(d.genres || []).length && !(d.artists || []).length && !(d.links || []).length && !d.bio;
+    return el('article', { class: 'dj-card' + (empty ? ' soon' : ''), 'data-dj': d.name },
+      el('header', {}, el('h3', { text: d.name }), d.handle ? el('span', { class: 'dj-handle', text: d.handle }) : null),
+      el('p', { class: 'dj-slot', text: 'set · ' + (d.slot || 'time soon') }),
+      d.bio ? el('p', { class: 'dj-bio', text: d.bio }) : null,
+      (d.genres || []).length ? el('p', { class: 'dj-genres' }, ...d.genres.map((g) => el('span', { text: g }))) : null,
+      (d.artists || []).length ? el('details', { class: 'dj-artists' }, el('summary', { text: `played so far · ${d.artists.length}` }), el('p', { text: d.artists.join(' · ') })) : null,
+      (d.links || []).length ? el('p', { class: 'dj-links' }, ...d.links.map((l) => el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label + ' ↗' }))) : null,
+      empty ? el('p', { class: 'dj-soon', text: 'socials, set time and setlist coming soon.' }) : null);
   }));
-  renderFollows();
-  renderTicket();
-  const form = $('#raffle-form'), msg = $('#raffle-msg');
-  if (!API) {
-    form.hidden = true;
-    $('#raffle-offline').hidden = false;
-    $('#raffle-count').textContent = '';
-    return;
+  const pick = $('#req-dj');
+  if (pick) {
+    const was = pick.value;
+    pick.replaceChildren(el('option', { value: '', text: 'any dj' }), ...lineup.map((d) => el('option', { value: d.name, text: d.name })));
+    pick.value = lineup.some((d) => d.name === was) ? was : '';
   }
+  markSpinning();
+}
+function markSpinning() {
+  const now = state && state.settings ? state.settings.nowSpinning : '';
+  $$('#program li, .dj-card').forEach((n) => n.classList.toggle('on', !!now && n.dataset.dj === now));
+}
+
+// ------------------------------------------------------------------ waitlist (opens when the crew flips the room to full)
+const WL_LEDE = {
+  closed: 'the waitlist opens here when the room fills up. telegram hears everything first.',
+  open: 'leave your @. when someone leaves, a host messages you. keep your dms open.',
+};
+function renderWaitlist(w) {
+  const open = !!(API && w && w.open);
+  const form = $('#waitlist-form');
+  form.hidden = !open;
+  $('#wl-lede').textContent = open ? WL_LEDE.open : WL_LEDE.closed;
+  $('#wl-count').textContent = open && w.waiting ? `${w.waiting} in line right now.` : '';
+  $('#waitlist').classList.toggle('is-open', open);
+  renderMySpot();
+}
+function renderMySpot() {
+  const spot = store.get('wl');
+  const t = $('#wl-ticket');
+  if (!spot || Date.now() - spot.at > 3 * 86400e3) { t.hidden = true; return; }
+  t.hidden = false;
+  t.replaceChildren(el('b', { text: spot.position ? `#${spot.position}` : 'on the list' }),
+    el('span', { text: `${spot.handle} on ${spot.platform}. a host will message you there.` }));
+}
+function onWaitlistDone(r, data, late = false) {
+  store.set('wl', { position: r.position || 0, handle: '@' + data.handle.replace(/^@+/, ''), platform: data.platform, at: Date.now() });
+  if (r.state) applyState(r.state);
+  renderMySpot();
+  buzz();
+  const msg = r.already ? 'you were already on the list.' : `you’re on the list. #${r.position} in line.`;
+  if (late) return toast(msg, 5000);
+  setMsg($('#wl-msg'), msg, 'ok');
+  afterSend($('#wl-ticket'));
+}
+function initWaitlist() {
+  const form = $('#waitlist-form'), msg = $('#wl-msg');
+  renderWaitlist(null);
+  if (!API) return;
   enterToNext(form);
-  // a gentle hint while typing; the entry still goes in either way
-  const hint = () => {
-    const h = form.elements.handle.value.trim().replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i, '');
-    const platform = form.elements.platform.value;
-    if (!h || msg.classList.contains('ok')) return;
-    const looks = (platform === 'telegram' ? TG_HANDLE : IG_HANDLE).test(h);
-    setMsg(msg, looks ? '' : platform === 'telegram' ? 'Tip: Telegram usernames are 5+ letters, numbers or _ (it still works if yours is different).' : 'Tip: just your Instagram username, like @frostyxlr8.');
-  };
-  form.elements.handle.addEventListener('input', () => { if (msg.classList.contains('err') || msg.textContent.startsWith('Tip')) hint(); });
-  form.elements.handle.addEventListener('blur', hint);
   let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
-    const handle = form.elements.handle.value.trim();
-    const platform = form.elements.platform.value;
-    if (!handle) { setMsg(msg, 'Add your @ first', 'err'); form.elements.handle.focus(); return; }
+    const data = {
+      name: form.elements.name.value.trim(), platform: form.elements.platform.value,
+      handle: form.elements.handle.value.trim(), size: Number(form.elements.size.value) || 1,
+    };
+    if (!data.name || !data.handle) {
+      setMsg(msg, 'add your name and your @.', 'err');
+      (!data.name ? form.elements.name : form.elements.handle).focus();
+      return;
+    }
     const btn = $('button[type=submit]', form);
-    sending = true;
-    btn.disabled = true;
-    setMsg(msg, 'Entering…');
-    const r = await submit({ action: 'raffle', handle, platform, follows: [...followed] });
-    sending = false;
-    btn.disabled = false;
-    if (r.queued) {
-      form.elements.handle.value = '';
-      setMsg(msg, '📶 Weak signal. Your entry is saved on your phone and will send by itself.', 'ok');
-      return afterSend(msg);
-    }
-    if (!r.ok) {
-      setMsg(msg, r.error || 'Something went wrong. Try again!', 'err');
-      return keepVisible(msg, 0);
-    }
-    form.elements.handle.value = '';
-    onRaffleDone(r);
+    sending = true; btn.disabled = true;
+    setMsg(msg, 'sending…');
+    const r = await submit({ action: 'waitlist', ...data });
+    sending = false; btn.disabled = false;
+    if (r.queued) { setMsg(msg, '📶 weak signal. it’s saved on your phone and sends by itself.', 'ok'); return; }
+    if (!r.ok) { setMsg(msg, r.error || 'something went wrong. try again.', 'err'); return keepVisible(msg, 0); }
+    onWaitlistDone(r, data);
   });
-}
-
-// ------------------------------------------------------------------ DJ portal
-function setDjMode(on) {
-  document.body.classList.toggle('dj', on);
-  $('#dj-bar').hidden = !on;
-  renderQueue();
-  schedulePoll();
-}
-
-async function loadDjRaffle() {
-  const box = $('#dj-raffle');
-  if (!box || !djPassword()) return;
-  if (state && !state.version) { box.hidden = true; return; } // older backend without raffle management
-  const r = await call('POST', { action: 'djRaffleList', password: djPassword() });
-  if (!r.ok) { box.hidden = r.error === 'Unknown action'; return; }
-  box.hidden = false;
-  renderDjRaffle(r.entries || []);
-}
-
-function renderDjRaffle(entries) {
-  const live = entries.filter((e) => !e.removed);
-  $('#dj-raffle-count').textContent = `(${live.length})`;
-  const list = $('#dj-raffle-list');
-  list.replaceChildren(...entries.slice().reverse().map((e) => el('li', { class: e.removed ? 'removed' : '' },
-    el('span', { class: 'dr-main', text: `#${e.ticket} ${e.handle}` }),
-    el('span', { class: 'dr-sub', text: `${e.platform} · ${e.followed}/5 followed${e.check ? ' · double-check' : ''}${e.winner ? ' · 🏆 winner' : ''}` }),
-    el('button', {
-      type: 'button', class: 'dr-act', text: e.removed ? 'undo' : '✕',
-      'aria-label': e.removed ? `Put ticket ${e.ticket} back in the draw` : `Take ticket ${e.ticket} out of the draw`,
-      onclick: async () => {
-        const res = await call('POST', { action: e.removed ? 'djRaffleRestore' : 'djRaffleRemove', ticket: e.ticket, password: djPassword() });
-        if (!res.ok) return toast(res.error || 'That did not work');
-        applyState(res.state);
-        renderDjRaffle(res.entries || []);
-      },
-    }))));
-  $('#dj-raffle-empty').hidden = entries.length > 0;
-}
-
-function fillDjPanel() {
-  loadDjRaffle();
-  const s = (state && state.settings) || {};
-  const sheet = session.get('sheetUrl');
-  $('#dj-sheet').hidden = !sheet;
-  if (sheet) $('#dj-sheet').href = sheet;
-  $('#dj-open-req').checked = s.requestsOpen !== false;
-  $('#dj-open-raffle').checked = s.raffleOpen !== false;
-  $('#dj-now').value = s.nowSpinning || '';
-  $('#dj-notice').value = s.notice || '';
-}
-
-async function djAction(action, id, li) {
-  const password = djPassword();
-  if (!password) return;
-  if (li) li.classList.add('leaving');
-  const r = await call('POST', { action, id, password });
-  if (!r.ok) {
-    if (li) li.classList.remove('leaving');
-    if (r.code === 401) { session.del('djpw'); setDjMode(false); }
-    return toast(r.error || 'That did not work');
-  }
-  applyState(r.state);
-  toast(action === 'djPlayed' ? 'Marked played ✓' : action === 'djRemove' ? 'Removed from the queue' : 'Back in the queue');
-}
-
-function initDj() {
-  const modal = $('#dj-modal'), form = $('#dj-form'), panel = $('#dj-panel'), msg = $('#dj-msg'), pmsg = $('#dj-panel-msg');
-  let opener = null;
-  const open = (e) => {
-    opener = e && e.currentTarget;
-    modal.hidden = false;
-    const logged = !!djPassword();
-    form.hidden = logged;
-    panel.hidden = !logged;
-    if (logged) fillDjPanel();
-    setMsg(msg, API ? '' : "The request box isn't connected yet (no Apps Script URL in js/config.js).", API ? '' : 'err');
-    setTimeout(() => (logged ? $('#dj-open-req') : form.elements.password).focus(), 50);
-  };
-  const shut = () => { modal.hidden = true; if (opener) opener.focus(); };
-  $('#dj-open').addEventListener('click', open);
-  $('#dj-bar-open').addEventListener('click', open);
-  $('[data-close]', modal).addEventListener('click', shut);
-  modal.addEventListener('click', (e) => { if (e.target === modal) shut(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) shut(); });
-  if (new URLSearchParams(location.search).has('dj')) setTimeout(open, 300);
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!API) return;
-    const password = form.elements.password.value;
-    setMsg(msg, 'Checking…');
-    const r = await call('POST', { action: 'djLogin', password });
-    if (!r.ok) return setMsg(msg, r.error || 'Could not log in', 'err');
-    session.set('djpw', password);
-    if (r.sheetUrl) session.set('sheetUrl', r.sheetUrl);
-    form.elements.password.value = '';
-    applyState(r.state);
-    setDjMode(true);
-    form.hidden = true;
-    panel.hidden = false;
-    fillDjPanel();
-    setMsg(pmsg, "You're in. Remove or mark played right from the queue.", 'ok');
-  });
-  $('#dj-save').addEventListener('click', async () => {
-    setMsg(pmsg, 'Saving…');
-    const r = await call('POST', {
-      action: 'djSettings', password: djPassword(),
-      requestsOpen: $('#dj-open-req').checked, raffleOpen: $('#dj-open-raffle').checked,
-      nowSpinning: $('#dj-now').value, notice: $('#dj-notice').value,
-    });
-    if (!r.ok) return setMsg(pmsg, r.error || 'Could not save', 'err');
-    applyState(r.state);
-    setMsg(pmsg, 'Saved ✓ The site updates for everyone within a few seconds.', 'ok');
-  });
-  $('#dj-clear').addEventListener('click', async () => {
-    if (!confirm('Clear every request in the queue?')) return;
-    const r = await call('POST', { action: 'djClear', password: djPassword() });
-    if (!r.ok) return setMsg(pmsg, r.error || 'Could not clear', 'err');
-    applyState(r.state);
-    setMsg(pmsg, `Cleared ${r.cleared} request${r.cleared === 1 ? '' : 's'}.`, 'ok');
-  });
-  $('#dj-draw').addEventListener('click', async () => {
-    if (!confirm('Draw the raffle winner now? It shows on the site for everyone.')) return;
-    setMsg(pmsg, 'Drawing…');
-    const r = await call('POST', { action: 'djDraw', password: djPassword() });
-    if (!r.ok) return setMsg(pmsg, r.error || 'Could not draw', 'err');
-    applyState(r.state);
-    setMsg(pmsg, `🎉 Winner: ${r.winner.handle} (${r.winner.platform}, ticket #${r.winner.ticket})`, 'ok');
-  });
-  $('#dj-hide-winner').addEventListener('click', async () => {
-    const r = await call('POST', { action: 'djHideWinner', password: djPassword() });
-    if (!r.ok) return setMsg(pmsg, r.error || 'Could not hide it', 'err');
-    applyState(r.state);
-    setMsg(pmsg, 'Winner banner hidden.', 'ok');
-  });
-  $('#dj-logout').addEventListener('click', () => {
-    session.del('djpw');
-    session.del('sheetUrl');
-    setDjMode(false);
-    form.hidden = false;
-    panel.hidden = true;
-    setMsg(msg, 'Logged out.');
-  });
-  if (djPassword()) setDjMode(true);
 }
 
 // ------------------------------------------------------------------ boot
@@ -1092,23 +955,27 @@ function boot() {
   initSkyVideo();
   initStatus();
   initReveal();
-  initRoom();
+  renderRoom(CFG.room);
+  renderLineup(CFG.lineup);
+  $('#friday-when').textContent = CFG.friday || 'time + room tba';
   initRoomBar();
   initViewer();
   initShare();
   initFlyers();
   initYouTube();
   initRequests();
+  initWaitlist();
   if (API) {
     $('#live').className = 'live';
     if ('IntersectionObserver' in window) {
       const seen = new Set();
-      new IntersectionObserver((entries) => {
+      const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
         const was = queueInView;
         queueInView = seen.size > 0;
         if (queueInView && !was && Date.now() - lastRefresh > 8000) refresh().then(schedulePoll);
-      }, { rootMargin: '200px 0px' }).observe($('#requests'));
+      }, { rootMargin: '200px 0px' });
+      [$('#requests'), $('#waitlist')].forEach((n) => io.observe(n));
     } else {
       queueInView = true;
     }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Midwest Mosh Prom · MFF 2026 · Sat Dec 5</title>
-<meta name="description" content="Midwest Mosh Prom: an invite-only room party during Midwest FurFest 2026. Sat Dec 5, 8PM–1AM, Embassy Suites. Room number gets posted on this site. Friday karaoke and music jam, 18+ and dry.">
+<meta name="description" content="Midwest Mosh Prom: an invite-only room party during Midwest FurFest 2026. Sat Dec 5, 8PM–1AM, Embassy Suites. Room number goes to the Telegram chat first. Friday karaoke and music jam, 18+ and dry.">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="robots" content="noindex,nofollow">
 <!-- Deployed on GitHub Pages at https://frosty884.github.io/midwestmoshprom/ (README.md). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Midwest Mosh Prom">
 <meta property="og:title" content="Midwest Mosh Prom · Sat Dec 5 · MFF 2026">
-<meta property="og:description" content="Emo prom room party at MFF. 8PM–1AM at Embassy Suites, room # posted on the site. Hosted by Dipper, Frosty &amp; Leanie. Bar is 21+.">
+<meta property="og:description" content="You didn’t get asked to prom in 2007. This is us asking. 8PM–1AM, Embassy Suites, room # in the Telegram first. Hosted by Dipper, Frosty &amp; Leanie.">
 <meta property="og:image" content="https://frosty884.github.io/midwestmoshprom/og.png?v=3">
 <meta property="og:image:alt" content="Midwest Mosh Prom: Dipper, Frosty and Leanie in emo hair. Sat Dec 5, 8PM to 1AM, Embassy Suites.">
 <meta property="og:image:width" content="1200">
@@ -20,12 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://frosty884.github.io/midwestmoshprom/og.png?v=3">
 <link rel="icon" href="heart.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fredoka-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&amp;family=Pinyon+Script&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/app.js" defer></script>
-<script src="js/waitlist.js" defer></script>
 </head>
 <body>
 
@@ -39,7 +39,7 @@
 
 <!-- slim bar that keeps the "how to get in" on screen once you scroll -->
 <a class="roombar" id="roombar" href="#find" aria-label="Room number TBA. Embassy Suites. Show how to get in.">
-  <span class="roombar-pin">🖤</span>
+  <span class="roombar-pin" aria-hidden="true">✠</span>
   <span><b>Room <span id="roombar-num">TBA</span></b> · Embassy Suites</span>
   <span class="roombar-go">Get in</span>
 </a>
@@ -49,35 +49,39 @@
 <!-- ============================================================ HERO -->
 <section class="hero" id="top">
   <div class="tapped" id="tapped" hidden>you found one.</div>
+  <p class="invite-line">you are cordially invited to</p>
   <h1 class="logo mosh" aria-label="Midwest Mosh Prom">
     <span class="logo-top">Midwest</span>
     <!-- blackletter title: Old English Text outlines (tools/make_blackletter.py), same shapes on every phone, no font file -->
     <span class="logo-word"><svg class="lt bl lt-mosh" viewBox="-17 -1555 4791 1879" aria-hidden="true" focusable="false"><path class="bl-shadow" fill="#e41434" transform="translate(95 85)" d="M1927 -1428 1958 -1396Q1892 -1323 1874.0 -1276.5Q1856 -1230 1856 -1136V-363Q1856 -244 1876.0 -213.5Q1896 -183 1929 -183Q1956 -183 2007 -229L2036 -190L1794 0Q1707 -44 1676.5 -101.5Q1646 -159 1646 -303V-1259L1478 -1388L1412 -1347V-849H1533L1412 -699V-278L1490 -342L1520 -310L1150 0Q1066 -100 1014 -146Q976 -179 924 -206V-242Q971 -258 986 -293Q997 -319 997 -415V-699H694V-268Q694 -90 603.5 6.0Q513 102 367 102Q335 102 253 90Q197 82 172 82Q121 82 97.5 105.0Q74 128 74 183H35Q23 140 23 111Q23 57 51.0 9.5Q79 -38 126 -61Q162 -79 258.0 -88.0Q354 -97 400.0 -148.5Q446 -200 446 -291Q446 -434 379.0 -526.5Q312 -619 217 -619Q143 -619 95 -549L59 -564Q86 -638 121.5 -678.0Q157 -718 217 -741Q261 -758 345 -759Q344 -789 344 -804Q344 -972 412.0 -1087.0Q480 -1202 623.5 -1298.5Q767 -1395 1036 -1515Q1131 -1464 1164.5 -1413.0Q1198 -1362 1202 -1265L1593 -1515L1833 -1336ZM997 -849V-1147Q997 -1256 969.0 -1305.0Q941 -1354 869 -1384Q800 -1349 771 -1320Q732 -1279 713.0 -1222.0Q694 -1165 694 -1058V-741L777 -849ZM1368 -1317 1202 -1208V-849H1368ZM687 -1279Q600 -1211 574.0 -1149.5Q548 -1088 548 -935V-369Q548 -230 512.5 -174.0Q477 -118 375 -77Q420 -74 451 -74Q525 -74 571.5 -99.5Q618 -125 632.5 -162.5Q647 -200 647 -294V-1048Q647 -1134 658 -1191Q665 -1226 687 -1279ZM1368 -699H1202V-440Q1202 -306 1220 -268Q1249 -203 1298 -203Q1324 -203 1368 -242ZM2863 -920V-172Q2713 -111 2646 -72Q2595 -43 2548 0Q2403 -88 2308 -122Q2236 -148 2145 -152L2135 -172Q2173 -204 2183 -230Q2197 -264 2197 -345V-894Q2380 -955 2510 -1066Q2652 -972 2863 -920ZM2399 -269 2660 -162V-798Q2537 -855 2486 -873Q2450 -886 2399 -895ZM3576 -695 3807 -574V-153Q3723 -145 3655.0 -112.0Q3587 -79 3501 0Q3427 -44 3372.5 -61.0Q3318 -78 3257 -78Q3163 -78 3090 -21Q3063 0 3051 0Q3040 0 3029.0 -11.0Q3018 -22 3018 -33Q3018 -45 3039 -65Q3051 -77 3080 -111L3171 -224L3300 -395L3081 -513V-886Q3184 -918 3242.5 -957.5Q3301 -997 3355 -1066Q3483 -1012 3561 -990Q3617 -975 3668 -975Q3724 -975 3755.0 -999.5Q3786 -1024 3786 -1051Q3786 -1069 3766 -1087Q3727 -1122 3727 -1155Q3727 -1186 3744.0 -1204.5Q3761 -1223 3782 -1223Q3810 -1223 3832.5 -1197.5Q3855 -1172 3855 -1130Q3855 -1087 3837.0 -1046.0Q3819 -1005 3768 -940ZM3283 -626 3420 -555 3638 -845Q3571 -826 3522 -826Q3399 -826 3283 -908ZM3455 -535 3214 -212Q3258 -227 3296.0 -234.0Q3334 -241 3365 -241Q3480 -241 3604 -165V-455ZM4379 -1433 4389 -1409Q4318 -1363 4292.0 -1311.0Q4266 -1259 4266 -1146V-820L4575 -1066Q4674 -1002 4704.0 -942.5Q4734 -883 4734 -740V-287Q4734 -157 4707 -97Q4664 1 4548 87Q4396 201 4161 284L4147 247Q4338 168 4413.0 103.0Q4488 38 4511 -35Q4528 -90 4528 -321V-740Q4528 -810 4514 -837Q4493 -874 4437 -910L4266 -771V-214L4337 -143L4161 0L3983 -143L4062 -222V-1132Q4062 -1256 4040.0 -1302.0Q4018 -1348 3953 -1385L3964 -1409Q4017 -1394 4049.0 -1375.5Q4081 -1357 4133 -1311Q4194 -1369 4250.0 -1396.0Q4306 -1423 4379 -1433Z"/><path class="bl-face" fill="#fff" d="M1927 -1428 1958 -1396Q1892 -1323 1874.0 -1276.5Q1856 -1230 1856 -1136V-363Q1856 -244 1876.0 -213.5Q1896 -183 1929 -183Q1956 -183 2007 -229L2036 -190L1794 0Q1707 -44 1676.5 -101.5Q1646 -159 1646 -303V-1259L1478 -1388L1412 -1347V-849H1533L1412 -699V-278L1490 -342L1520 -310L1150 0Q1066 -100 1014 -146Q976 -179 924 -206V-242Q971 -258 986 -293Q997 -319 997 -415V-699H694V-268Q694 -90 603.5 6.0Q513 102 367 102Q335 102 253 90Q197 82 172 82Q121 82 97.5 105.0Q74 128 74 183H35Q23 140 23 111Q23 57 51.0 9.5Q79 -38 126 -61Q162 -79 258.0 -88.0Q354 -97 400.0 -148.5Q446 -200 446 -291Q446 -434 379.0 -526.5Q312 -619 217 -619Q143 -619 95 -549L59 -564Q86 -638 121.5 -678.0Q157 -718 217 -741Q261 -758 345 -759Q344 -789 344 -804Q344 -972 412.0 -1087.0Q480 -1202 623.5 -1298.5Q767 -1395 1036 -1515Q1131 -1464 1164.5 -1413.0Q1198 -1362 1202 -1265L1593 -1515L1833 -1336ZM997 -849V-1147Q997 -1256 969.0 -1305.0Q941 -1354 869 -1384Q800 -1349 771 -1320Q732 -1279 713.0 -1222.0Q694 -1165 694 -1058V-741L777 -849ZM1368 -1317 1202 -1208V-849H1368ZM687 -1279Q600 -1211 574.0 -1149.5Q548 -1088 548 -935V-369Q548 -230 512.5 -174.0Q477 -118 375 -77Q420 -74 451 -74Q525 -74 571.5 -99.5Q618 -125 632.5 -162.5Q647 -200 647 -294V-1048Q647 -1134 658 -1191Q665 -1226 687 -1279ZM1368 -699H1202V-440Q1202 -306 1220 -268Q1249 -203 1298 -203Q1324 -203 1368 -242ZM2863 -920V-172Q2713 -111 2646 -72Q2595 -43 2548 0Q2403 -88 2308 -122Q2236 -148 2145 -152L2135 -172Q2173 -204 2183 -230Q2197 -264 2197 -345V-894Q2380 -955 2510 -1066Q2652 -972 2863 -920ZM2399 -269 2660 -162V-798Q2537 -855 2486 -873Q2450 -886 2399 -895ZM3576 -695 3807 -574V-153Q3723 -145 3655.0 -112.0Q3587 -79 3501 0Q3427 -44 3372.5 -61.0Q3318 -78 3257 -78Q3163 -78 3090 -21Q3063 0 3051 0Q3040 0 3029.0 -11.0Q3018 -22 3018 -33Q3018 -45 3039 -65Q3051 -77 3080 -111L3171 -224L3300 -395L3081 -513V-886Q3184 -918 3242.5 -957.5Q3301 -997 3355 -1066Q3483 -1012 3561 -990Q3617 -975 3668 -975Q3724 -975 3755.0 -999.5Q3786 -1024 3786 -1051Q3786 -1069 3766 -1087Q3727 -1122 3727 -1155Q3727 -1186 3744.0 -1204.5Q3761 -1223 3782 -1223Q3810 -1223 3832.5 -1197.5Q3855 -1172 3855 -1130Q3855 -1087 3837.0 -1046.0Q3819 -1005 3768 -940ZM3283 -626 3420 -555 3638 -845Q3571 -826 3522 -826Q3399 -826 3283 -908ZM3455 -535 3214 -212Q3258 -227 3296.0 -234.0Q3334 -241 3365 -241Q3480 -241 3604 -165V-455ZM4379 -1433 4389 -1409Q4318 -1363 4292.0 -1311.0Q4266 -1259 4266 -1146V-820L4575 -1066Q4674 -1002 4704.0 -942.5Q4734 -883 4734 -740V-287Q4734 -157 4707 -97Q4664 1 4548 87Q4396 201 4161 284L4147 247Q4338 168 4413.0 103.0Q4488 38 4511 -35Q4528 -90 4528 -321V-740Q4528 -810 4514 -837Q4493 -874 4437 -910L4266 -771V-214L4337 -143L4161 0L3983 -143L4062 -222V-1132Q4062 -1256 4040.0 -1302.0Q4018 -1348 3953 -1385L3964 -1409Q4017 -1394 4049.0 -1375.5Q4081 -1357 4133 -1311Q4194 -1369 4250.0 -1396.0Q4306 -1423 4379 -1433Z"/></svg></span>
     <span class="logo-row"><span class="logo-word"><svg class="lt bl lt-prom" viewBox="5 -1519 4951 1847" aria-hidden="true" focusable="false"><path class="bl-shadow" fill="#e41434" transform="translate(95 85)" d="M849 -1479H895V-1298L1172 -1479Q1383 -1346 1463.5 -1266.0Q1544 -1186 1569.5 -1116.0Q1595 -1046 1595 -910V-273L1287 0Q1164 -50 1074.0 -73.0Q984 -96 895 -103V288H522V-121Q372 -112 274.0 -76.0Q176 -40 77 39L45 0Q182 -149 281.0 -209.0Q380 -269 522 -298Q521 -434 487.0 -516.5Q453 -599 364.0 -666.5Q275 -734 137 -771V-813Q208 -848 263 -884L522 -1054V-1124Q522 -1222 503.0 -1267.5Q484 -1313 432.0 -1343.0Q380 -1373 317 -1373Q248 -1373 163 -1322L137 -1353Q207 -1418 274.5 -1448.5Q342 -1479 424 -1479Q515 -1479 589.5 -1440.5Q664 -1402 695.5 -1344.5Q727 -1287 729 -1189L849 -1270ZM895 -921Q970 -871 1025.5 -852.0Q1081 -833 1144 -833Q1207 -833 1263.5 -852.0Q1320 -871 1396 -921Q1395 -1007 1370.0 -1064.0Q1345 -1121 1263.5 -1187.0Q1182 -1253 1024 -1332L895 -1246ZM849 -1216 729 -1136V244H849ZM522 -998 304 -854Q372 -824 420.0 -790.5Q468 -757 522 -702ZM895 -558Q975 -602 1031.5 -619.0Q1088 -636 1147 -636Q1206 -636 1260.5 -619.5Q1315 -603 1396 -558V-869Q1313 -821 1257.5 -804.5Q1202 -788 1137 -788Q1075 -788 1023.0 -803.0Q971 -818 895 -862ZM895 -298Q1013 -294 1127.5 -263.5Q1242 -233 1396 -160V-501Q1321 -552 1266.0 -570.5Q1211 -589 1147 -589Q1083 -589 1027.5 -570.5Q972 -552 895 -501ZM2355 -1066 2506 -885 2355 -751 2229 -910 2130 -820V-237L2244 -155L2347 -237L2370 -205L2114 0Q2032 -73 1976.5 -105.0Q1921 -137 1855 -155V-177Q1899 -208 1912.5 -239.5Q1926 -271 1926 -360V-768Q1926 -845 1908.5 -870.5Q1891 -896 1870 -896Q1847 -896 1807 -856L1783 -885L1994 -1066Q2079 -1001 2110 -953Q2130 -923 2130 -870ZM3334 -920V-172Q3184 -111 3117 -72Q3066 -43 3019 0Q2874 -88 2779 -122Q2707 -148 2616 -152L2606 -172Q2644 -204 2654 -230Q2668 -264 2668 -345V-894Q2851 -955 2981 -1066Q3123 -972 3334 -920ZM2870 -269 3131 -162V-798Q3008 -855 2957 -873Q2921 -886 2870 -895ZM4850 -1008 4879 -981Q4822 -931 4802.5 -901.0Q4783 -871 4777.0 -841.0Q4771 -811 4771 -718V-302Q4771 -220 4788.0 -193.0Q4805 -166 4820 -166Q4841 -166 4893 -206L4916 -177L4694 0Q4620 -58 4598 -96Q4566 -152 4566 -215V-818L4465 -905L4305 -757V-215L4381 -134L4206 0L4029 -134L4102 -215V-712Q4102 -799 4089 -824Q4071 -858 4002 -905L3844 -772V-215L3921 -134L3745 0L3566 -134L3644 -215V-750Q3644 -833 3621 -870Q3603 -898 3588 -898Q3570 -898 3515 -857L3493 -890L3711 -1066Q3779 -1018 3803.5 -987.5Q3828 -957 3838 -921Q3844 -895 3844 -818L4142 -1066Q4240 -988 4270.0 -937.0Q4300 -886 4305 -807L4586 -1066L4750 -913Z"/><path class="bl-face" fill="#fff" d="M849 -1479H895V-1298L1172 -1479Q1383 -1346 1463.5 -1266.0Q1544 -1186 1569.5 -1116.0Q1595 -1046 1595 -910V-273L1287 0Q1164 -50 1074.0 -73.0Q984 -96 895 -103V288H522V-121Q372 -112 274.0 -76.0Q176 -40 77 39L45 0Q182 -149 281.0 -209.0Q380 -269 522 -298Q521 -434 487.0 -516.5Q453 -599 364.0 -666.5Q275 -734 137 -771V-813Q208 -848 263 -884L522 -1054V-1124Q522 -1222 503.0 -1267.5Q484 -1313 432.0 -1343.0Q380 -1373 317 -1373Q248 -1373 163 -1322L137 -1353Q207 -1418 274.5 -1448.5Q342 -1479 424 -1479Q515 -1479 589.5 -1440.5Q664 -1402 695.5 -1344.5Q727 -1287 729 -1189L849 -1270ZM895 -921Q970 -871 1025.5 -852.0Q1081 -833 1144 -833Q1207 -833 1263.5 -852.0Q1320 -871 1396 -921Q1395 -1007 1370.0 -1064.0Q1345 -1121 1263.5 -1187.0Q1182 -1253 1024 -1332L895 -1246ZM849 -1216 729 -1136V244H849ZM522 -998 304 -854Q372 -824 420.0 -790.5Q468 -757 522 -702ZM895 -558Q975 -602 1031.5 -619.0Q1088 -636 1147 -636Q1206 -636 1260.5 -619.5Q1315 -603 1396 -558V-869Q1313 -821 1257.5 -804.5Q1202 -788 1137 -788Q1075 -788 1023.0 -803.0Q971 -818 895 -862ZM895 -298Q1013 -294 1127.5 -263.5Q1242 -233 1396 -160V-501Q1321 -552 1266.0 -570.5Q1211 -589 1147 -589Q1083 -589 1027.5 -570.5Q972 -552 895 -501ZM2355 -1066 2506 -885 2355 -751 2229 -910 2130 -820V-237L2244 -155L2347 -237L2370 -205L2114 0Q2032 -73 1976.5 -105.0Q1921 -137 1855 -155V-177Q1899 -208 1912.5 -239.5Q1926 -271 1926 -360V-768Q1926 -845 1908.5 -870.5Q1891 -896 1870 -896Q1847 -896 1807 -856L1783 -885L1994 -1066Q2079 -1001 2110 -953Q2130 -923 2130 -870ZM3334 -920V-172Q3184 -111 3117 -72Q3066 -43 3019 0Q2874 -88 2779 -122Q2707 -148 2616 -152L2606 -172Q2644 -204 2654 -230Q2668 -264 2668 -345V-894Q2851 -955 2981 -1066Q3123 -972 3334 -920ZM2870 -269 3131 -162V-798Q3008 -855 2957 -873Q2921 -886 2870 -895ZM4850 -1008 4879 -981Q4822 -931 4802.5 -901.0Q4783 -871 4777.0 -841.0Q4771 -811 4771 -718V-302Q4771 -220 4788.0 -193.0Q4805 -166 4820 -166Q4841 -166 4893 -206L4916 -177L4694 0Q4620 -58 4598 -96Q4566 -152 4566 -215V-818L4465 -905L4305 -757V-215L4381 -134L4206 0L4029 -134L4102 -215V-712Q4102 -799 4089 -824Q4071 -858 4002 -905L3844 -772V-215L3921 -134L3745 0L3566 -134L3644 -215V-750Q3644 -833 3621 -870Q3603 -898 3588 -898Q3570 -898 3515 -857L3493 -890L3711 -1066Q3779 -1018 3803.5 -987.5Q3828 -957 3838 -921Q3844 -895 3844 -818L4142 -1066Q4240 -988 4270.0 -937.0Q4300 -886 4305 -807L4586 -1066L4750 -913Z"/></svg></span><img class="logo-heart" src="heart.svg" alt="" width="120" height="110"></span>
   </h1>
+  <p class="ask">you didn’t get asked to prom in 2007.<br><span>this is us asking.</span></p>
 
   <p class="status" id="status" data-state="soon"><span class="dot"></span><span id="status-text">Sat Dec 5 · 8PM–1AM</span><span id="status-dj"></span></p>
 
-  <div class="room-card">
-    <p class="room-kicker">the party is in</p>
-    <p class="room"><span class="room-word">ROOM</span><span class="room-num tba-num" id="room-num">TBA</span></p>
-    <p class="room-where"><b>Embassy Suites</b> · Rosemont<small id="room-note">number goes up here before doors</small></p>
+  <div class="room-card invite" data-status="soon">
+    <p class="room-kicker">the room</p>
+    <div class="seal-wrap">
+      <span class="room-num" id="room-num"></span>
+      <span class="seal" aria-hidden="true"><span class="seal-half l"><i></i></span><span class="seal-half r"><i></i></span></span>
+    </div>
+    <p class="room-where"><b>Embassy Suites</b> · Rosemont<small id="room-note">the room # drops in the telegram first.</small></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#find">🧭 How to get in</a>
-      <a class="btn btn-tg" href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">
-        <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>
-        Party chat</a>
+      <a class="btn btn-primary" id="room-cta" href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">join the telegram</a>
+      <a class="btn btn-glass" href="#find">how to get in</a>
     </div>
   </div>
 
   <p class="when"><b>Saturday</b> <span>Dec 5</span> <b class="hours">8PM–1AM</b></p>
-  <p class="age"><span class="pill">21+ w/ ID · bar</span> <span class="pill pill-yellow">Fri jam: 18+ · dry</span></p>
+  <p class="age"><span class="pill">bar · 21+ w/ id</span> <span class="pill pill-yellow">fri jam · 18+ · dry</span></p>
+  <p class="dress">dress code: formal. you will sweat through it.</p>
 
   <nav class="quick" aria-label="Jump to">
-    <a href="#waitlist"><span aria-hidden="true">🖤</span>Waitlist</a>
-    <a href="#donate"><span aria-hidden="true">👑</span>Bar &amp; prom court</a>
-    <a href="#friday"><span aria-hidden="true">🎤</span>Friday jam</a>
-    <a href="#merch"><span aria-hidden="true">👕</span>Tees</a>
+    <a href="#lineup">the lineup</a>
+    <a href="#requests">dedications</a>
+    <a href="#donate">prom court</a>
+    <a href="#friday">friday jam</a>
   </nav>
 
   <button class="peek" id="peek" type="button" aria-label="Show the party loop full screen">
@@ -89,110 +93,113 @@
 
 <div class="notice" id="notice" role="status" hidden></div>
 
-<!-- ============================================================ FIND US -->
+<!-- ============================================================ HOW TO GET IN -->
 <section class="section" id="find">
-  <p class="kicker">find the party</p>
-  <h2>Embassy Suites, <span class="hl">room TBA</span></h2>
-  <p class="lede">one hotel room. the number gets posted right here before doors.</p>
+  <p class="kicker">how to get in</p>
+  <h2>Embassy Suites, <span class="hl">room # in the telegram first</span></h2>
   <ol class="steps reveal">
-    <li><span class="step-n">1</span><div><b>Embassy Suites, Rosemont. Sat Dec 5.</b> Doors 8PM, done 1AM.</div></li>
-    <li><span class="step-n">2</span><div><b>the room number shows up here</b> before doors.</div></li>
-    <li><span class="step-n">3</span><div><b>bring your badge and id.</b> come up quiet. don’t wait in the hallway.</div></li>
+    <li><span class="step-n">1</span><div><b>join the telegram.</b> the room number goes there first, before anywhere else.</div></li>
+    <li><span class="step-n">2</span><div><b>then it goes up here,</b> on this page.</div></li>
+    <li><span class="step-n">3</span><div><b>when the room fills,</b> the waitlist opens right here. leave your @ and a host messages you when a spot opens.</div></li>
   </ol>
+  <p class="fine">bring your badge and your id. come up quiet. don’t hang in the hallway.</p>
   <div class="btn-row two reveal">
-    <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Suites+Rosemont+IL" target="_blank" rel="noopener">🗺️ Google Maps</a>
-    <button class="btn btn-glass" type="button" id="copy-details" data-copy="Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · Embassy Suites, Rosemont IL · room # TBA, posted on the site">📋 Copy the details</button>
+    <a class="btn btn-tg" href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">
+      <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>
+      the telegram</a>
+    <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Suites+Rosemont+IL" target="_blank" rel="noopener">map</a>
   </div>
-  <p class="fine">full? <a href="#waitlist">waitlist</a>. lost? <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">the chat</a>.</p>
+  <button class="btn btn-glass btn-wide" type="button" id="copy-details" data-copy="Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · Embassy Suites, Rosemont IL · room # in the telegram: https://t.me/midwestmoshprom">copy the details</button>
 </section>
 
+<!-- ============================================================ WAITLIST -->
 <section class="section" id="waitlist">
-  <h2>Join the waitlist</h2>
-  <p class="lede">Leave a DM handle. A host will message you if there’s room.</p>
-  <form class="waitlist-card" id="waitlist-form" hidden>
-    <label>Display name <input name="name" required maxlength="60" autocomplete="nickname"></label>
-    <label>Where to DM you
-      <select name="platform" required>
-        <option value="telegram">Telegram</option>
-        <option value="twitter">Twitter</option>
-        <option value="instagram">Instagram</option>
-      </select>
-    </label>
-    <label>Username <input name="handle" required maxlength="41" placeholder="@username" autocapitalize="none" spellcheck="false"></label>
-    <button class="btn btn-primary" type="submit">Join waitlist</button>
+  <p class="kicker">waitlist</p>
+  <h2>Full house?</h2>
+  <p class="lede" id="wl-lede">the waitlist opens here when the room fills up. telegram hears everything first.</p>
+  <p class="wl-count" id="wl-count"></p>
+  <form class="card invite wl-form" id="waitlist-form" autocomplete="off" novalidate hidden>
+    <label>Your name<input name="name" maxlength="40" required autocomplete="nickname" enterkeyhint="next" placeholder="what the hosts should call you"></label>
+    <div class="row2">
+      <label>Message me on
+        <select name="platform">
+          <option value="telegram">Telegram</option>
+          <option value="instagram">Instagram</option>
+          <option value="x">X</option>
+        </select>
+      </label>
+      <label>Party of
+        <select name="size">
+          <option value="1">just me</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+    </div>
+    <label>Your @<input name="handle" maxlength="41" required placeholder="@username" autocapitalize="none" spellcheck="false" enterkeyhint="send"></label>
+    <button class="btn btn-primary" type="submit">put me on the list</button>
+    <p class="form-msg" id="wl-msg" role="status" aria-live="polite"></p>
+    <p class="pending" id="wl-pending" role="status" hidden></p>
   </form>
-  <p class="fine" id="waitlist-status" role="status"></p>
-  <p class="fine" id="waitlist-fallback">Online waitlist unavailable? Ask in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">party chat</a>.</p>
+  <p class="wl-ticket" id="wl-ticket" hidden></p>
 </section>
 
-<!-- ============================================================ FRIDAY -->
-<section class="section" id="friday">
-  <p class="kicker">friday</p>
-  <h2>Karaoke &amp; <span class="hl">Music Jam</span></h2>
-  <ul class="offer offer-2 reveal">
-      <li><span>🎤</span>Karaoke</li>
-      <li><span>🎸</span>Music jam</li>
-      <li class="free"><span>🚱</span>Fully dry</li>
-      <li><span>🪪</span>18+</li>
-      <li><span>🕖</span>Early hours</li>
-  </ul>
-  <p class="lede">dec 4, early. karaoke and whatever instruments show up. <b>18+, no alcohol.</b></p>
-  <p class="fine">Time and room: <span class="tba">TBA</span>. Posted here.</p>
+<!-- ============================================================ THE PROGRAM (lineup) -->
+<section class="section" id="lineup">
+  <p class="kicker">the program</p>
+  <h2>Tonight’s <span class="hl">lineup</span></h2>
+  <p class="lede">mcr into gabber. pop-punk into breakcore. set times go out soon.</p>
+  <p class="now" id="now-spinning" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> on the decks: <b id="now-dj"></b></p>
+  <ol class="program invite reveal" id="program"></ol>
+  <div class="setlist reveal" id="setlist">
+    <h3>on the setlist</h3>
+    <p class="genres" id="genres"></p>
+    <ul class="artists" id="artists"></ul>
+  </div>
+  <div class="dj-cards reveal" id="dj-cards"></div>
+  <p class="fine kandi">kandi by <a href="https://x.com/BurnoutRoadKill" target="_blank" rel="noopener">@BurnoutRoadKill</a>. trade some.</p>
 </section>
 
-<!-- ============================================================ THE PARTY -->
+<!-- ============================================================ SATURDAY -->
 <section class="section" id="party">
   <p class="kicker">saturday</p>
   <h2>The prom</h2>
   <ul class="offer offer-2 reveal">
-      <li><span>🍸</span><a href="#donate">Bar (21+)</a></li>
-      <li><span>🎧</span>3 live DJs</li>
-      <li><span>👑</span><a href="#donate">Prom court</a></li>
-      <li><span>📸</span>Yearbook photos</li>
-      <li><span>📿</span>Kandi</li>
-      <li class="raffle-line"><span>👕</span><a href="#merch">Tees for sale</a></li>
+      <li><a href="#donate">bar (21+)</a></li>
+      <li><a href="#lineup">3 djs</a></li>
+      <li>mosh pit</li>
+      <li><a href="#donate">prom court</a></li>
+      <li>kandi</li>
+      <li><a href="#merch">tees</a></li>
   </ul>
-  <p class="fine">dress up. emo prom.</p>
-
-  <div class="lineup reveal">
-    <h3>DJ lineup</h3>
-    <figure class="vr-shot">
-      <img src="media/vr-crowd.jpg" alt="A crowd of VRChat avatars posing together under red lights at a Project Unknown rave" width="720" height="800" loading="lazy">
-      <figcaption>project unknown, in vrchat</figcaption>
-    </figure>
-    <p class="now" id="now-spinning" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Now spinning: <b id="now-dj"></b></p>
-    <ul class="djs">
-      <li data-dj="Frosty"><a href="https://frosty884.github.io/frostys-website/" target="_blank" rel="noopener"><span class="dj-name">Frosty</span><span class="dj-sub">host · frosty’s website ↗</span></a></li>
-      <li data-dj="Atry"><span class="dj-name">Atry</span><span class="dj-sub">@Atryxun</span></li>
-      <li data-dj="NeonWulf420"><span class="dj-name">NeonWulf420</span><span class="dj-sub">DJ</span></li>
-      <li data-dj="BurnoutRoadKill"><span class="dj-name">Kandi</span><span class="dj-sub">by @BurnoutRoadKill</span></li>
-    </ul>
-  </div>
+  <p class="fine">emo, scene, pop-punk, breakdowns. wear the suit anyway.</p>
 </section>
 
 <!-- ============================================================ HOSTS -->
 <section class="section" id="hosts">
-  <p class="kicker">hosts</p>
+  <p class="kicker">your hosts</p>
   <h2>Dipper, Frosty, Leanie</h2>
   <figure class="hosts-collage reveal">
     <img src="media/hosts/hosts-collage.jpg" alt="Dipper, Frosty and Leanie in matching emo hair over a black and white collage" width="1080" height="634" loading="lazy">
   </figure>
   <ul class="host-grid reveal">
     <li><img src="media/hosts/dipper.jpg" alt="Dipper, a yellow furry, in emo hair" width="480" height="480" loading="lazy"><b>Dipper</b><small>the yellow one</small></li>
-    <li><img src="media/hosts/frosty.jpg" alt="Frosty, a white cat fursuiter, in emo hair" width="480" height="480" loading="lazy"><b>Frosty</b><small>the white cat · DJ</small></li>
+    <li><img src="media/hosts/frosty.jpg" alt="Frosty, a white cat fursuiter, in emo hair" width="480" height="480" loading="lazy"><b>Frosty</b><small>the white cat · dj</small></li>
     <li><img src="media/hosts/leanie.jpg" alt="Leanie, a purple dragon, in emo hair" width="480" height="480" loading="lazy"><b>Leanie</b><small>the purple dragon</small></li>
   </ul>
-  <p class="fine">questions go in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">chat</a>.</p>
+  <p class="fine">questions go in the <a href="https://t.me/midwestmoshprom" target="_blank" rel="noopener">telegram</a>.</p>
 </section>
 
 <!-- ============================================================ BAR DONATIONS + PROM COURT -->
 <section class="section" id="donate">
-  <p class="kicker">bar</p>
+  <p class="kicker">the court</p>
   <h2>Prom king &amp; queen</h2>
-  <div class="donate-card reveal">
+  <div class="donate-card invite reveal">
     <blockquote>
       <p>the bar runs on donations.</p>
-      <p>top two donors get crowned. heavy pours, no line.</p>
+      <p>the top two donors get crowned prom king and queen. heavy pours all night, and you skip the bar line.</p>
+      <p class="aside">yes, you can buy the crown. high school worked that way too.</p>
       <footer>— frosty</footer>
     </blockquote>
     <p class="donate-why">put your @ in the note. 21+, id checked.</p>
@@ -204,31 +211,32 @@
 
 <!-- ============================================================ SONG REQUESTS -->
 <section class="section" id="requests">
-  <p class="kicker">requests</p>
+  <p class="kicker">dedications</p>
   <h2>Request a song</h2>
-  <p class="disclaimer reveal">the dj decides.</p>
+  <p class="lede">send the djs a song. they might play it. they might play it at 200 bpm. the dj decides.</p>
 
-  <div class="card reveal">
+  <div class="card invite reveal">
     <form class="req-form" id="req-form" autocomplete="off" novalidate>
-      <label>Song title<input name="title" maxlength="100" required placeholder="e.g. Helena" enterkeyhint="next" autocapitalize="words"></label>
+      <label>Song<input name="title" maxlength="100" required placeholder="e.g. Helena" enterkeyhint="next" autocapitalize="words"></label>
       <label>Artist<input name="artist" maxlength="100" required placeholder="e.g. My Chemical Romance" enterkeyhint="next" autocapitalize="words"></label>
-      <label>Your name or @<input name="by" maxlength="40" required placeholder="so the DJ knows who asked" enterkeyhint="send"></label>
-      <button class="btn btn-primary" type="submit">🎶 Send request</button>
+      <label>For<select name="dj" id="req-dj"><option value="">any dj</option></select></label>
+      <label>From<input name="by" maxlength="40" required placeholder="your name or @" enterkeyhint="send"></label>
+      <button class="btn btn-primary" type="submit">send it</button>
       <p class="form-msg" id="req-msg" role="status" aria-live="polite"></p>
       <p class="pending" id="req-pending" role="status" hidden></p>
     </form>
-    <div class="offline" id="req-offline" hidden>write it on a paper heart at the dj table.</div>
+    <div class="offline" id="req-offline" hidden>requests open here on the night. or write it on a napkin and hand it to the dj.</div>
   </div>
 
-  <div class="queue-card card reveal">
+  <div class="queue-card card invite reveal">
     <div class="queue-head">
       <h3>Up next <span class="count" id="queue-count"></span></h3>
       <span class="live" id="live"><i></i>live</span>
     </div>
-    <p class="paused" id="req-paused" hidden>⏸️ The DJ has paused requests for now.</p>
-    <p class="trouble" id="req-trouble" hidden>📶 Having trouble reaching the request box. Retrying…</p>
+    <p class="paused" id="req-paused" hidden>requests are paused for a bit.</p>
+    <p class="trouble" id="req-trouble" hidden>📶 having trouble reaching the request box. retrying…</p>
     <ol class="queue" id="queue" aria-live="polite"></ol>
-    <p class="empty" id="queue-empty">No requests yet. Be the first!</p>
+    <p class="empty" id="queue-empty">nothing yet. go first.</p>
     <details class="played-wrap" id="played-wrap" hidden>
       <summary>Recently played</summary>
       <ol class="played" id="played"></ol>
@@ -236,15 +244,23 @@
   </div>
 </section>
 
+<!-- ============================================================ FRIDAY -->
+<section class="section" id="friday">
+  <p class="kicker">friday · the night before</p>
+  <h2>Karaoke &amp; <span class="hl">music jam</span></h2>
+  <p class="lede">fri dec 4, early. karaoke and a jam. bring a guitar or just your lungs. <b>18+, totally dry.</b></p>
+  <p class="fine"><span id="friday-when">time + room tba</span>. the telegram hears first.</p>
+</section>
+
 <!-- ============================================================ MERCH -->
 <section class="section" id="merch">
   <p class="kicker">merch</p>
   <h2>Tees</h2>
-  <div class="merch-card reveal">
+  <div class="merch-card invite reveal">
     <img class="tees" src="assets/merch-tees.webp" alt="Three black tees: Hotel Noise Complaint Speedrun Any% No Deposit Glitch, the Frosty DJ cat, and MEOW" width="1400" height="718" loading="lazy">
-    <p>at the party. dm frosty to hold a size. price <span class="tba">TBA</span></p>
+    <p>at the party. they’ll outlast your eardrums. dm frosty to hold a size. price <span class="tba">TBA</span></p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://ig.me/m/frostyxlr8" target="_blank" rel="noopener">💬 Message Frosty</a>
+      <a class="btn btn-primary" href="https://ig.me/m/frostyxlr8" target="_blank" rel="noopener">message frosty</a>
       <a class="btn btn-tg" href="https://t.me/frosty884" target="_blank" rel="noopener"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120"/><path fill="#fff" d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.6 11.2-49.7 32.9-4.7 3.2-9 4.8-12.8 4.7-4.2-.1-12.3-2.4-18.3-4.4-7.4-2.4-13.2-3.7-12.7-7.8.3-2.1 3.2-4.3 8.8-6.5z"/></svg>@frosty884</a>
     </div>
   </div>
@@ -331,7 +347,7 @@
   <p><b>Midwest Mosh Prom</b> · sat dec 5</p>
   <p>invite only. not an mff event. please don’t post it.</p>
   <p class="fine">site by frosty</p>
-  <p class="fine"><a href="hosts/index.html">Host waitlist</a></p>
+  <p class="fine"><a href="crew/">crew login</a></p>
 </footer>
 </main>
 

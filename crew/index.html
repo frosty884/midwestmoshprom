@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<title>Crew · Midwest Mosh Prom</title>
+<link rel="icon" href="../heart.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&amp;family=Pinyon+Script&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: #070708; }
+  body::after { display: none; }
+  .crew { width: min(100% - 24px, 760px); margin: 0 auto; padding: 18px 0 80px; }
+  .crew-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .crew-top h1 { margin: 0; font: 400 40px/1 var(--script); color: #ff2a4a; }
+  .crew-top a { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #fff; }
+  .crew-nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; margin: 14px -12px 0; padding: 10px 12px; background: rgba(7, 7, 8, .94); border-bottom: 1px solid rgba(255, 255, 255, .15); }
+  .crew-nav a { flex: none; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .5); font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #fff; text-decoration: none; }
+  .crew-nav a b { color: #ff2a4a; }
+  .panel { margin-top: 22px; padding: 22px 18px; scroll-margin-top: 64px; }
+  .panel h2 { font-size: 30px; margin-bottom: 4px; }
+  .hint { margin: 0 0 14px; color: #b9b9bf; font-size: 16px; }
+  .status-pick { display: grid; gap: 8px; margin: 10px 0 14px; }
+  .status-pick label { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid rgba(255, 255, 255, .3); cursor: pointer; font: 500 17px/1.3 var(--serif); text-transform: none; letter-spacing: 0; color: #eee; }
+  .status-pick input { width: 20px; min-height: 20px; height: 20px; margin: 2px 0 0; accent-color: #e41434; flex: none; }
+  .status-pick label:has(input:checked) { border-color: #e41434; background: rgba(228, 20, 52, .14); }
+  .status-pick b { display: block; font: 700 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  .check { display: flex; align-items: center; gap: 10px; font: 500 17px var(--serif); text-transform: none; letter-spacing: 0; color: #eee; }
+  .check input { width: 22px; min-height: 22px; height: 22px; accent-color: #e41434; }
+  textarea { width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .45); background: rgba(0, 0, 0, .55); color: #fff; font: 500 16px/1.4 var(--serif); border-radius: 2px; resize: vertical; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .chips button { padding: 8px 10px; border: 1px solid rgba(255, 255, 255, .45); background: transparent; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+  .chips button.on { background: #e41434; border-color: #e41434; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .03); }
+  .rows li.done { opacity: .5; }
+  .rows .t { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+  .rows .s { font: 700 10px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #b9b9bf; overflow-wrap: anywhere; }
+  .rows .s a { color: #fff; }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .acts button, .acts select { min-height: 40px; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, .5); background: transparent; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; width: auto; }
+  .acts .ok { background: #1f7a4a; border-color: #1f7a4a; }
+  .acts .no { border-color: #e41434; }
+  .votes { color: #ff2a4a; }
+  .wl-row { grid-template-columns: 1fr !important; }
+  .wl-row .acts { justify-content: flex-start; }
+  .wl-row input { min-height: 40px; font-size: 15px; }
+  .dj-edit { margin: 0 0 14px; padding: 14px; border: 1px solid rgba(255, 255, 255, .3); display: grid; gap: 10px; }
+  .dj-edit legend { padding: 0 6px; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #ff2a4a; }
+  .dj-edit .acts { justify-content: flex-start; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .bar .btn { flex: 1 1 160px; }
+  .empty-note { color: #9a9aa0; font-style: italic; margin: 8px 0; }
+  .saved { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #8fe0b0; min-height: 1.2em; margin: 8px 0 0; }
+  .saved.err { color: #ffb3c9; }
+  .login { margin-top: 28px; }
+  #crew-msg { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9; max-width: calc(100% - 24px); padding: 10px 14px; background: #000; border: 1px solid #e41434; font: 700 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  #crew-msg:empty { display: none; }
+</style>
+<script src="../js/config.js"></script>
+<script src="../js/crew.js" defer></script>
+</head>
+<body>
+<main class="crew">
+  <div class="crew-top">
+    <h1>the crew</h1>
+    <a href="../">← party site</a>
+  </div>
+
+  <p class="hint" id="no-api" hidden>The backend isn’t connected yet (no apiUrl in js/config.js). Nothing here can save until it is.</p>
+
+  <form class="card invite login" id="login" hidden>
+    <h2>Crew login</h2>
+    <p class="hint">hosts + DJs. one shared password.</p>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+    <label class="check"><input type="checkbox" name="remember" checked> stay logged in on this phone</label>
+    <button class="btn btn-primary" type="submit">log in</button>
+    <p class="saved" id="login-msg"></p>
+  </form>
+
+  <div id="app" hidden>
+    <nav class="crew-nav">
+      <a href="#room">room</a>
+      <a href="#requests">requests <b id="nav-req"></b></a>
+      <a href="#waitlist">waitlist <b id="nav-wl"></b></a>
+      <a href="#lineup">lineup</a>
+      <a href="#site">site</a>
+      <a href="#" id="logout">log out</a>
+    </nav>
+
+    <!-- ROOM -->
+    <section class="panel invite" id="room">
+      <h2>Room</h2>
+      <p class="hint">the room # always goes to the telegram first. the site only shows it on “on the site”.</p>
+      <form id="room-form">
+        <div class="status-pick">
+          <label><input type="radio" name="roomStatus" value="soon"><span><b>not out yet</b>site says the room # drops in the telegram first</span></label>
+          <label><input type="radio" name="roomStatus" value="telegram"><span><b>telegram only</b>site says it’s in the telegram right now. number stays off the site</span></label>
+          <label><input type="radio" name="roomStatus" value="open"><span><b>on the site</b>the wax seal cracks and the number shows on the site</span></label>
+          <label><input type="radio" name="roomStatus" value="full"><span><b>full · waitlist on</b>number comes off the site, the waitlist form opens</span></label>
+          <label><input type="radio" name="roomStatus" value="over"><span><b>over</b>that’s prom</span></label>
+        </div>
+        <label>Room number<input name="roomNumber" maxlength="12" inputmode="numeric" placeholder="e.g. 1214"></label>
+        <div class="bar"><button class="btn btn-primary" type="submit">save room</button></div>
+        <p class="saved" id="room-saved"></p>
+      </form>
+    </section>
+
+    <!-- REQUESTS -->
+    <section class="panel invite" id="requests">
+      <h2>Requests</h2>
+      <p class="hint">pick your name to see only yours. ✓ played takes it off the site’s queue.</p>
+      <div class="chips" id="req-filter"></div>
+      <ul class="rows" id="req-list"></ul>
+      <p class="empty-note" id="req-empty">no requests in this queue.</p>
+      <details style="margin-top:14px"><summary class="hint" style="cursor:pointer">played + removed</summary><ul class="rows" id="req-done"></ul></details>
+      <div class="bar">
+        <button class="btn btn-glass" type="button" id="req-clear">clear this queue</button>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="panel invite" id="waitlist">
+      <h2>Waitlist</h2>
+      <p class="hint">only open while the room is “full”. oldest first. message them, then mark it.</p>
+      <div class="chips" id="wl-filter"></div>
+      <ul class="rows" id="wl-list"></ul>
+      <p class="empty-note" id="wl-empty">nobody waiting.</p>
+    </section>
+
+    <!-- LINEUP -->
+    <section class="panel invite" id="lineup">
+      <h2>Lineup</h2>
+      <p class="hint">set times, socials, genres and artists. genres + artists: commas. links: one per line, <code>label | https://…</code></p>
+      <div id="lu-list"></div>
+      <div class="bar">
+        <button class="btn btn-glass" type="button" id="lu-add">+ add a dj</button>
+        <button class="btn btn-primary" type="button" id="lu-save">save lineup</button>
+      </div>
+      <p class="saved" id="lu-saved"></p>
+    </section>
+
+    <!-- SITE -->
+    <section class="panel invite" id="site">
+      <h2>Site</h2>
+      <form id="site-form">
+        <label>On the decks now<select name="nowSpinning" id="now-pick"></select></label>
+        <label class="check"><input type="checkbox" name="requestsOpen"> song requests open</label>
+        <label>Announcement banner (blank = none)<input name="notice" maxlength="160" placeholder="e.g. doors in 10. bring water."></label>
+        <label>Friday jam line<input name="friday" maxlength="120" placeholder="time + room tba"></label>
+        <div class="bar"><button class="btn btn-primary" type="submit">save site</button></div>
+        <p class="saved" id="site-saved"></p>
+      </form>
+      <p class="hint" id="sheet-link" hidden style="margin-top:16px">owner: everything is also in <a target="_blank" rel="noopener">the google sheet</a>.</p>
+    </section>
+  </div>
+</main>
+<div id="crew-msg" role="status" aria-live="polite"></div>
+</body>
+</html>
