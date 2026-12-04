@@ -192,8 +192,16 @@ function renderWaitlist() {
 }
 async function callIn(w) {
   if (w.status === 'messaged' && !confirm(`message ${w.name} again?`)) return;
-  const r = await act({ action: 'crewCall', n: w.n });
-  if (!r.ok || !r.called) return;
+  const r = await call({ action: 'crewCall', n: w.n });
+  if (!r.ok && /unknown action/i.test(r.error || '')) { // backend not updated yet: old way
+    await act({ action: 'crewGuest', n: w.n, status: 'messaged' });
+    await copy(w.handle);
+    say(`marked called in. message ${w.handle} yourself (the bot backend isn’t live yet).`, 7000);
+    return;
+  }
+  if (r.ok && r.crew) apply(r.crew);
+  if (!r.ok) { if (r.code === 401) return logout('Wrong password. Log in again.'); say(r.error || 'didn’t work'); return; }
+  if (!r.called) return;
   const c = r.called;
   if (c.telegram && c.sent) say(`✓ ${c.name} got the room # + door pass on telegram (code ${c.code})`, 6000);
   else {
@@ -229,6 +237,7 @@ async function checkCode(raw) {
   checking = true; lastCode = code; lastAt = Date.now();
   const r = await call({ action: 'crewCheckin', code });
   checking = false;
+  if (!r.ok && /unknown action/i.test(r.error || '')) { showDoor('used', 'NOT LIVE YET', 'door passes start once the bot backend is updated'); return; }
   if (!r.ok) { if (r.code === 401) return logout('Wrong password. Log in again.'); showDoor('no', 'NOT VALID', r.error || 'try again'); return; }
   const g = r.checkin;
   const party = g.size > 1 ? `party of ${g.size}` : 'just them';
