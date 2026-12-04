@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://frosty884.github.io/midwestmoshprom/og-qr.png?v=1">
 <meta name="theme-color" content="#060607">
 <!-- Stable NFC/QR target. Tags and printed QRs point here; repoint this file, never the tags. -->
-<meta http-equiv="refresh" content="0; url=../?src=nfc#top">
+<!-- no meta refresh: link-preview crawlers (Telegram) follow it and show the homepage card instead of the QR one -->
 <script>location.replace('../?src=nfc'+(location.hash||'#top'));</script>
 <style>body{background:#060607;color:#ff2a4a;font:16px/1.5 ui-monospace,Consolas,monospace;display:grid;place-content:center;min-height:100vh;margin:0;text-align:center}a{color:#fff}</style>
 </head>
