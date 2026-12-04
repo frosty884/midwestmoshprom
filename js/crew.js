@@ -90,6 +90,7 @@ function apply(c) {
   renderRoom();
   renderRequests();
   renderWaitlist();
+  renderDoor();
   if (!editingLineup) renderLineupEditor(c.lineup);
   renderSite();
   if (c.sheetUrl) { $('#sheet-link').hidden = false; $('#sheet-link a').href = c.sheetUrl; }
@@ -161,7 +162,7 @@ function initRequests() {
 }
 
 // ---------------------------------------------------------------- waitlist
-const WL_LABEL = { waiting: 'waiting', messaged: 'messaged', in: 'let in', gone: 'gone' };
+const WL_LABEL = { waiting: 'waiting', messaged: 'called in', in: 'let in', gone: 'gone' };
 function renderWaitlist() {
   const counts = {};
   crew.waitlist.forEach((w) => { counts[w.status] = (counts[w.status] || 0) + 1; });
@@ -176,10 +177,11 @@ function renderWaitlist() {
     const handle = w.profile ? el('a', { href: w.profile, target: '_blank', rel: 'noopener', text: w.handle }) : w.handle;
     return el('li', { class: 'wl-row' + (w.status === 'gone' ? ' done' : '') },
       el('div', {}, el('div', { class: 't', text: `${wlFilter === 'waiting' ? i + 1 + '. ' : '#' + w.n + ' '}${w.name}${w.size > 1 ? ' +' + (w.size - 1) : ''}` }),
-        el('div', { class: 's' }, `${w.platform} · `, handle, ` · ${when(w.at)} · ${WL_LABEL[w.status] || w.status}`)),
+        el('div', { class: 's' }, `${w.tg ? 'telegram bot' : w.platform} · `, handle, ` · ${when(w.at)} · ${WL_LABEL[w.status] || w.status}${w.pass ? ' · pass ' + w.pass : ''}${w.checkedIn ? ' · in ' + when(w.checkedIn) : ''}`)),
       el('div', { class: 'acts' },
+        (w.status === 'waiting' || w.status === 'messaged') && el('button', { type: 'button', class: 'call', text: w.status === 'messaged' ? 'call again' : 'call in', onclick: () => callIn(w) }),
         el('button', { type: 'button', text: 'copy @', onclick: () => copy(w.handle) }),
-        ...['messaged', 'in', 'gone', 'waiting'].filter((s) => s !== w.status).map((s) => el('button', {
+        ...['in', 'gone', 'waiting'].filter((s) => s !== w.status).map((s) => el('button', {
           type: 'button', class: s === 'in' ? 'ok' : s === 'gone' ? 'no' : '', text: WL_LABEL[s],
           onclick: () => act({ action: 'crewGuest', n: w.n, status: s }),
         }))),
@@ -188,6 +190,114 @@ function renderWaitlist() {
   $('#wl-empty').hidden = list.length > 0;
   $('#nav-wl').textContent = counts.waiting ? counts.waiting : '';
 }
+async function callIn(w) {
+  if (w.status === 'messaged' && !confirm(`message ${w.name} again?`)) return;
+  const r = await act({ action: 'crewCall', n: w.n });
+  if (!r.ok || !r.called) return;
+  const c = r.called;
+  if (c.telegram && c.sent) say(`✓ ${c.name} got the room # + door pass on telegram (code ${c.code})`, 6000);
+  else {
+    await copy(c.passUrl);
+    say(`${c.telegram ? 'telegram didn’t deliver. ' : ''}pass link copied for ${c.name} (code ${c.code}). send it to them.`, 8000);
+  }
+}
+
+// ---------------------------------------------------------------- door: scan passes (camera) or type the code
+let scanStream = null, scanTimer = 0, lastCode = '', lastAt = 0, checking = false, detector = null, jsqrLoad = null;
+function loadJsQR() {
+  jsqrLoad = jsqrLoad || new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = '../js/vendor/jsQR.js';
+    s.onload = () => ok(window.jsQR);
+    s.onerror = no;
+    document.head.append(s);
+  });
+  return jsqrLoad;
+}
+function showDoor(kind, big, small) {
+  const box = $('#door-result');
+  box.hidden = false;
+  box.className = 'door-result ' + kind;
+  box.replaceChildren(el('b', { text: big }), el('span', { text: small || '' }));
+  try { navigator.vibrate && navigator.vibrate(kind === 'ok' ? 120 : [80, 60, 80, 60, 80]); } catch { /* */ }
+}
+async function checkCode(raw) {
+  const m = /MMP[-:]?([A-Z0-9]{6})/i.exec(raw) || /^\s*([A-Z0-9]{6})\s*$/i.exec(raw);
+  if (!m) { showDoor('no', 'not a door pass', 'that QR isn’t one of ours'); return; }
+  const code = m[1].toUpperCase();
+  if (checking || (code === lastCode && Date.now() - lastAt < 4000)) return;
+  checking = true; lastCode = code; lastAt = Date.now();
+  const r = await call({ action: 'crewCheckin', code });
+  checking = false;
+  if (!r.ok) { if (r.code === 401) return logout('Wrong password. Log in again.'); showDoor('no', 'NOT VALID', r.error || 'try again'); return; }
+  const g = r.checkin;
+  const party = g.size > 1 ? `party of ${g.size}` : 'just them';
+  if (g.ok) showDoor('ok', `LET IN · ${party}`, `${g.name} ${g.handle && g.handle[0] === '@' ? g.handle : ''} · #${g.n}`);
+  else if (g.already) showDoor('used', 'ALREADY USED', `${g.name} came in ${when(g.at)}. ${party}.`);
+  else if (g.gone) showDoor('no', 'PASS CANCELLED', `${g.name} left the line. check with a host.`);
+  call({ action: 'crewState' }).then((s) => s.ok && s.crew && apply(s.crew));
+}
+async function scanFrame(video, canvas) {
+  if (!scanStream) return;
+  if (video.readyState >= 2 && !checking) {
+    try {
+      if (detector) {
+        const found = await detector.detect(video);
+        if (found[0]) await checkCode(found[0].rawValue);
+      } else {
+        const jsQR = await loadJsQR();
+        const w = 480, h = Math.round(w * video.videoHeight / video.videoWidth) || w;
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, w, h);
+        const hit = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+        if (hit) await checkCode(hit.data);
+      }
+    } catch { /* keep scanning */ }
+  }
+  scanTimer = setTimeout(() => scanFrame(video, canvas), 180);
+}
+async function startScan() {
+  const video = $('#scan-video');
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+  } catch {
+    say('camera blocked. allow the camera for this site, or type the code.', 6000);
+    return;
+  }
+  try {
+    if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] });
+  } catch { detector = null; }
+  if (!detector) loadJsQR().catch(() => say('couldn’t load the scanner. type the code instead.'));
+  video.srcObject = scanStream;
+  await video.play().catch(() => {});
+  $('#scan-box').hidden = false; $('#scan-start').hidden = true; $('#scan-stop').hidden = false;
+  scanFrame(video, document.createElement('canvas'));
+}
+function stopScan() {
+  clearTimeout(scanTimer);
+  if (scanStream) scanStream.getTracks().forEach((t) => t.stop());
+  scanStream = null;
+  $('#scan-box').hidden = true; $('#scan-start').hidden = false; $('#scan-stop').hidden = true;
+}
+function renderDoor() {
+  const inside = crew.waitlist.filter((w) => w.status === 'in');
+  const called = crew.waitlist.filter((w) => w.status === 'messaged').length;
+  $('#door-tally').textContent = `let in off the waitlist: ${inside.length} (${inside.reduce((n, w) => n + (w.size || 1), 0)} people) · called, not here yet: ${called}`;
+}
+function initDoor() {
+  $('#scan-start').addEventListener('click', startScan);
+  $('#scan-stop').addEventListener('click', stopScan);
+  $('#code-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    lastCode = '';
+    checkCode(f.elements.code.value);
+    f.elements.code.value = '';
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopScan(); });
+}
+
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); say('copied ' + text); } catch { say(text); }
 }
@@ -296,7 +406,7 @@ async function start() {
 
 function boot() {
   if (!API) { $('#no-api').hidden = false; $('#login').hidden = false; $$('#login input, #login button').forEach((i) => { i.disabled = true; }); return; }
-  initRoom(); initRequests(); initLineup(); initSite();
+  initDoor(); initRoom(); initRequests(); initLineup(); initSite();
   $('#login').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target;

@@ -890,12 +890,18 @@ function markSpinning() {
 const WL_LEDE = {
   closed: 'the waitlist opens here when the room fills up. telegram hears everything first.',
   open: 'leave your @. when someone leaves, a host messages you. keep your dms open.',
+  bot: 'tap below. the bot holds your spot and messages you the room # and a door pass the second you can come up.',
 };
 function renderWaitlist(w) {
   const open = !!(API && w && w.open);
   const form = $('#waitlist-form');
   form.hidden = !open;
-  $('#wl-lede').textContent = open ? WL_LEDE.open : WL_LEDE.closed;
+  const bot = open && /^[A-Za-z0-9_]{5,32}$/.test(w.bot || '') ? w.bot : '';
+  $('#wl-lede').textContent = !open ? WL_LEDE.closed : bot ? WL_LEDE.bot : WL_LEDE.open;
+  const link = $('#wl-bot');
+  link.hidden = !bot;
+  if (bot) link.href = `https://t.me/${bot}?start=wl`;
+  $('#wl-or').hidden = !bot;
   $('#wl-count').textContent = open && w.waiting ? `${w.waiting} in line right now.` : '';
   $('#waitlist').classList.toggle('is-open', open);
   renderMySpot();

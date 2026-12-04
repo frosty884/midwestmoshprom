@@ -267,6 +267,8 @@ h3 { margin: 0 0 10px; font: 600 24px/1.15 var(--serif); }
 
 /* ------------------------------------------------------------------ waitlist */
 #waitlist:not(.is-open) { display: none; }
+.wl-bot { margin: 0 0 6px; }
+.wl-or { margin: 14px 0 10px; }
 .wl-count { margin: -6px 0 14px; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--red-hi); }
 .wl-count:empty { display: none; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

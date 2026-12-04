@@ -62,6 +62,19 @@
   .login { margin-top: 28px; }
   #crew-msg { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9; max-width: calc(100% - 24px); padding: 10px 14px; background: #000; border: 1px solid #e41434; font: 700 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
   #crew-msg:empty { display: none; }
+  .scan-box { position: relative; margin: 6px 0 12px; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 1; max-height: 60vh; }
+  .scan-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scan-box::after { content: ''; position: absolute; inset: 18%; border: 3px solid rgba(255, 255, 255, .8); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); pointer-events: none; }
+  .code-row { display: flex; gap: 8px; margin-top: 12px; }
+  .code-row input { flex: 1; text-transform: uppercase; letter-spacing: .12em; font: 700 18px var(--mono); }
+  .code-row .btn { flex: none; }
+  .door-result { margin-top: 14px; padding: 18px; border-radius: 14px; text-align: center; font: 600 20px/1.3 var(--serif); }
+  .door-result b { display: block; font-size: 30px; margin-bottom: 4px; }
+  .door-result.ok { background: #1f7a4a; }
+  .door-result.used { background: #8a6a00; }
+  .door-result.no { background: #8f0d22; }
+  .door-tally { margin: 10px 0 0; font: 700 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #b9b9bf; }
+  .acts .call { background: #e41434; border-color: #e41434; }
 </style>
 <script src="../js/config.js"></script>
 <script src="../js/crew.js" defer></script>
@@ -86,6 +99,7 @@
 
   <div id="app" hidden>
     <nav class="crew-nav">
+      <a href="#door">door</a>
       <a href="#room">room</a>
       <a href="#requests">requests <b id="nav-req"></b></a>
       <a href="#waitlist">waitlist <b id="nav-wl"></b></a>
@@ -93,6 +107,23 @@
       <a href="#site">site</a>
       <a href="#" id="logout">log out</a>
     </nav>
+
+    <!-- DOOR -->
+    <section class="panel invite" id="door">
+      <h2>Door</h2>
+      <p class="hint">scan a guest’s door pass from the telegram bot. green = let their whole party in. each pass works once.</p>
+      <div class="scan-box" id="scan-box" hidden><video id="scan-video" playsinline muted></video></div>
+      <div class="bar">
+        <button class="btn btn-primary" type="button" id="scan-start">scan a pass</button>
+        <button class="btn btn-glass" type="button" id="scan-stop" hidden>stop camera</button>
+      </div>
+      <form class="code-row" id="code-form" autocomplete="off">
+        <input name="code" maxlength="12" placeholder="type code" autocapitalize="characters" spellcheck="false" aria-label="door pass code">
+        <button class="btn btn-glass" type="submit">check</button>
+      </form>
+      <div class="door-result" id="door-result" role="status" aria-live="assertive" hidden></div>
+      <p class="door-tally" id="door-tally"></p>
+    </section>
 
     <!-- ROOM -->
     <section class="panel invite" id="room">
@@ -128,7 +159,7 @@
     <!-- WAITLIST -->
     <section class="panel invite" id="waitlist">
       <h2>Waitlist</h2>
-      <p class="hint">only open while the room is “full”. oldest first. message them, then mark it.</p>
+      <p class="hint">only open while the room is “full”. oldest first. “call in” sends telegram-bot guests the room # + a door pass; for the rest it copies a pass link to send them.</p>
       <div class="chips" id="wl-filter"></div>
       <ul class="rows" id="wl-list"></ul>
       <p class="empty-note" id="wl-empty">nobody waiting.</p>
