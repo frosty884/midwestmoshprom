@@ -8,7 +8,7 @@ crew/           crew login for hosts + DJs (one shared password, checked by the 
 js/config.js    party settings + apiUrl (the backend) + the fallback lineup and room status
 js/app.js       status, room + wax seal, lineup program, waitlist, song requests, flyers, share
 js/crew.js      room status/number, requests per DJ, waitlist, lineup editor, site settings
-css/style.css   styles only (the "prom v4" block at the end is the current look)
+css/style.css   one stylesheet (rebuilt 12-03): tokens, cards, buttons, sections, then motion (entrance, scroll reveals, ambient; off with reduced motion)
 t/index.html    stable NFC/QR target → ../?src=nfc#top  (never change this path)
 ```
 

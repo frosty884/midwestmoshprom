@@ -148,7 +148,7 @@ function confetti(n = 90) {
   const g = cv.getContext('2d');
   const dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  const colors = ['#ff7ad9', '#ffe014', '#7fe3ff', '#3ee68c', '#ffffff', '#ff3fa4'];
+  const colors = ['#e41434', '#ff2a4a', '#ffffff', '#f2f2f2', '#9a0f24', '#c8c8cc'];
   const parts = Array.from({ length: n }, () => ({
     x: innerWidth / 2 + (Math.random() - 0.5) * 80, y: innerHeight * 0.55,
     vx: (Math.random() - 0.5) * 12, vy: -8 - Math.random() * 10, r: Math.random() * Math.PI,
@@ -215,8 +215,9 @@ function initStatus() {
 }
 
 // ------------------------------------------------------------------ scroll effects
+// blocks (.reveal) and section titles rise in once, the first time they come on screen (style.css: motion)
 function initReveal() {
-  const items = $$('.reveal');
+  const items = [...$$('.reveal'), ...$$('.section')];
   if (!('IntersectionObserver' in window) || reducedMotion) { items.forEach((i) => i.classList.add('in')); return; }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -224,11 +225,19 @@ function initReveal() {
   items.forEach((i) => io.observe(i));
 }
 
+// past the room card: the room bar slides in, the footage dims and pauses (saves the phone's battery)
 function initRoomBar() {
-  const bar = $('#roombar'), card = $('.room-card');
+  const bar = $('#roombar'), card = $('.room-card'), sky = $('#sky-video');
   if (!('IntersectionObserver' in window)) return;
+  let pauseTimer = 0;
   new IntersectionObserver(([e]) => {
-    bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    const past = !e.isIntersecting && e.boundingClientRect.top < 0;
+    bar.classList.toggle('show', past);
+    document.body.classList.toggle('past-hero', past);
+    if (!sky || reducedMotion) return;
+    clearTimeout(pauseTimer);
+    if (past) pauseTimer = setTimeout(() => sky.pause(), 1200);
+    else if (!document.hidden) sky.play().catch(() => {});
   }).observe(card);
 }
 
@@ -857,7 +866,7 @@ function renderLineup(lineup) {
     const empty = !(d.genres || []).length && !(d.artists || []).length && !(d.links || []).length && !d.bio;
     return el('article', { class: 'dj-card' + (empty ? ' soon' : ''), 'data-dj': d.name },
       el('header', {}, el('h3', { text: d.name }), d.handle ? el('span', { class: 'dj-handle', text: d.handle }) : null),
-      el('p', { class: 'dj-slot', text: 'set · ' + (d.slot || 'time soon') }),
+      el('p', { class: 'dj-slot', text: (d.slot || '').toLowerCase().startsWith('set ') ? d.slot : 'set · ' + (d.slot || 'time soon') }),
       d.bio ? el('p', { class: 'dj-bio', text: d.bio }) : null,
       (d.genres || []).length ? el('p', { class: 'dj-genres' }, ...d.genres.map((g) => el('span', { text: g }))) : null,
       (d.artists || []).length ? el('details', { class: 'dj-artists' }, el('summary', { text: `played so far · ${d.artists.length}` }), el('p', { text: d.artists.join(' · ') })) : null,
@@ -950,10 +959,11 @@ function initSkyVideo() {
   const v = $('#sky-video');
   if (!v) return;
   if (reducedMotion) { v.removeAttribute('autoplay'); v.pause(); return; }
-  document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : v.play().catch(() => {})));
+  document.addEventListener('visibilitychange', () => (document.hidden || document.body.classList.contains('past-hero') ? v.pause() : v.play().catch(() => {})));
 }
 
 function boot() {
+  window.__moshBooted = true;
   initKeyboardAware();
   initTapped();
   initSkyVideo();
