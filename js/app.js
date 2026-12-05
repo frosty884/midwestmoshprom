@@ -808,7 +808,8 @@ function renderSettings() {
   const paused = !s.requestsOpen;
   $('#req-paused').hidden = !paused;
   $$('#req-form input, #req-form select, #req-form button').forEach((i) => { i.disabled = paused; });
-  if (s.friday) $('#friday-when').textContent = s.friday;
+  // the backend's untouched placeholder must not undo the line set in config.js
+  if (s.friday && !/\btba\b/i.test(s.friday)) $('#friday-when').textContent = s.friday;
 }
 
 // ------------------------------------------------------------------ room: telegram first, then this site, then the waitlist
@@ -821,8 +822,13 @@ const ROOM_COPY = {
   over: { note: 'that’s prom. thank you for moshing.', bar: 'that’s prom', h2: 'that’s prom', cta: ['party chat', TG] },
 };
 let roomKey = null;
+const ROOM_RANK = { soon: 0, telegram: 1, open: 2, full: 3, over: 4 };
+const VENUE = CFG.venue || 'Hyatt Regency O’Hare';
 function renderRoom(room) {
-  room = room || CFG.room || {};
+  // config.js wins over a backend still on its defaults; a crew change past it (full, over, a new #) wins over config
+  const base = CFG.room || {};
+  if (!room || (ROOM_RANK[room.status] || 0) < (ROOM_RANK[base.status] || 0)) room = base;
+  else if (room.status === 'open' && !String(room.number || '').trim()) room = { ...room, number: base.number };
   const status = ROOM_COPY[room.status] ? room.status : 'soon';
   const number = status === 'open' ? String(room.number || '').trim() : '';
   const key = status + '|' + number;
@@ -844,8 +850,8 @@ function renderRoom(room) {
   cta.href = c.cta[1];
   if (c.cta[1].startsWith('http')) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); }
   const copy = $('#copy-details');
-  if (copy) copy.dataset.copy = `Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · Embassy Suites, Rosemont IL · ${number ? 'room ' + number : 'room # in the telegram: ' + TG}`;
-  $('#roombar').setAttribute('aria-label', `${number ? 'Room ' + number : 'Room: ' + (c.bar || 'TBA')}. Embassy Suites. Show how to get in.`);
+  if (copy) copy.dataset.copy = `Midwest Mosh Prom · Sat Dec 5, 8PM–1AM · ${VENUE}, Rosemont IL · ${number ? 'room ' + number : 'room # in the telegram: ' + TG}`;
+  $('#roombar').setAttribute('aria-label', `${number ? 'Room ' + number : 'Room: ' + (c.bar || 'TBA')}. ${VENUE}. Show how to get in.`);
 }
 
 // ------------------------------------------------------------------ the program: lineup, setlist, socials
@@ -977,7 +983,7 @@ function boot() {
   initReveal();
   renderRoom(CFG.room);
   renderLineup(CFG.lineup);
-  $('#friday-when').textContent = CFG.friday || 'time + room tba';
+  $('#friday-when').textContent = CFG.friday || '10pm · room 605 · hyatt regency o’hare';
   initRoomBar();
   initViewer();
   initShare();
