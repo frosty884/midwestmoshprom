@@ -983,7 +983,7 @@ function boot() {
   initReveal();
   renderRoom(CFG.room);
   renderLineup(CFG.lineup);
-  $('#friday-when').textContent = CFG.friday || '10pm · room 605 · hyatt regency o’hare';
+  $('#friday-when').textContent = CFG.friday || '10pm · room 604 · hyatt regency o’hare';
   initRoomBar();
   initViewer();
   initShare();

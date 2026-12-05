@@ -13,10 +13,10 @@ window.PAWSESSED = {
   hours: 5,
   telegram: 'https://t.me/midwestmoshprom',
   // used until the backend answers (and if it never does). The crew page edits the live copy.
-  // room # released 12-04 evening (frosty): Hyatt 605. A crew change past this on the backend (full, over, a new #) still wins.
-  room: { status: 'open', number: '605' },
+  // room # released 12-04 evening (frosty): Hyatt 604 (corrected from 605 at frosty's call). A crew change past this on the backend (full, over, a new #) still wins.
+  room: { status: 'open', number: '604' },
   venue: 'Hyatt Regency O’Hare',
-  friday: '10pm · room 605 · hyatt regency o’hare',
+  friday: '10pm · room 604 · hyatt regency o’hare',
   lineup: [
     {
       name: 'frosty', handle: '@frostyxlr8', slot: 'set times soon',
@@ -36,6 +36,6 @@ window.PAWSESSED = {
     { name: 'NeonWulf420', handle: '', slot: 'set times soon', genres: [], artists: [], links: [], bio: '' },
   ],
   name: 'Midwest Mosh Prom',
-  shareText: 'Midwest Mosh Prom · MFF 2026 · Sat Dec 5 · 8PM–1AM · Hyatt Regency O’Hare, room 605',
+  shareText: 'Midwest Mosh Prom · MFF 2026 · Sat Dec 5 · 8PM–1AM · Hyatt Regency O’Hare, room 604',
   shareVideo: 'media/qr-loop.mp4',
 };
